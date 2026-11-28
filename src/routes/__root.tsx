@@ -75,7 +75,7 @@ function RootComponent() {
         <Reveal>
           <SiteHeader />
         </Reveal>
-        <div className={home ? "flex-1" : "flex-1 max-w-[42rem]"}>
+        <div className={home ? "flex-1" : "flex-1 max-w-2xl"}>
           <Outlet />
         </div>
         <Footer />

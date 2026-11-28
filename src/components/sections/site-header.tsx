@@ -8,7 +8,7 @@ export function SiteHeader() {
   const work = pathname.startsWith("/work")
 
   const nameClass =
-    "text-[1.75rem] font-medium tracking-[-0.04em] text-zinc-50 sm:text-[2.35rem] sm:leading-none"
+    "text-[1.75rem] font-medium tracking-[-0.04em] text-foreground sm:text-[2.35rem] sm:leading-none"
   const navItem = "nav-link py-2.5 sm:py-0"
 
   return (
@@ -36,13 +36,13 @@ export function SiteHeader() {
         </a>
         <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" className={navItem}>
           LinkedIn
-          <span aria-hidden="true" className="ext-hint ml-1 text-zinc-400">
+          <span aria-hidden="true" className="ext-hint ml-1 text-muted-foreground">
             ↗
           </span>
         </a>
         <a href={profile.resumeUrl} target="_blank" rel="noopener noreferrer" className={navItem}>
           Resume
-          <span aria-hidden="true" className="ext-hint ml-1 text-zinc-400">
+          <span aria-hidden="true" className="ext-hint ml-1 text-muted-foreground">
             ↗
           </span>
         </a>

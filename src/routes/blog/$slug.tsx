@@ -34,10 +34,10 @@ function BlogPost() {
     <main id="main" tabIndex={-1} className="pb-8">
       <article>
         <header className="mb-10">
-          <h1 className="text-[1.65rem] font-medium tracking-[-0.02em] text-zinc-50 sm:text-[1.85rem]">
+          <h1 className="text-[1.65rem] font-medium tracking-[-0.02em] text-foreground sm:text-[1.85rem]">
             {post.title}
           </h1>
-          <p className="mt-3 font-mono text-[12px] text-zinc-400">
+          <p className="mt-3 font-mono text-xs text-muted-foreground">
             <time dateTime={post.date}>{formatDate(post.date)}</time>
             <span aria-hidden="true"> · </span>
             {post.tags.join(" · ")}
@@ -50,15 +50,15 @@ function BlogPost() {
       </article>
 
       {(prevPost || nextPost) && (
-        <nav className="mt-16 flex items-start justify-between gap-8 border-t border-zinc-800 pt-8">
+        <nav className="mt-16 flex items-start justify-between gap-8 border-t border-border pt-8">
           {prevPost ? (
             <Link
               to="/blog/$slug"
               params={{ slug: prevPost.slug }}
               className="group max-w-[45%] text-left"
             >
-              <span className="font-mono text-[12px] text-zinc-400">Previous</span>
-              <p className="mt-1 text-sm text-zinc-300 underline decoration-transparent underline-offset-[0.18em] transition-[text-decoration-color] duration-200 group-hover:decoration-current">
+              <span className="font-mono text-xs text-muted-foreground">Previous</span>
+              <p className="mt-1 text-sm text-chart-2 underline decoration-transparent underline-offset-[0.18em] transition-[text-decoration-color] duration-200 group-hover:decoration-current">
                 {prevPost.title}
               </p>
             </Link>
@@ -71,8 +71,8 @@ function BlogPost() {
               params={{ slug: nextPost.slug }}
               className="group max-w-[45%] text-right"
             >
-              <span className="font-mono text-[12px] text-zinc-400">Next</span>
-              <p className="mt-1 text-sm text-zinc-300 underline decoration-transparent underline-offset-[0.18em] transition-[text-decoration-color] duration-200 group-hover:decoration-current">
+              <span className="font-mono text-xs text-muted-foreground">Next</span>
+              <p className="mt-1 text-sm text-chart-2 underline decoration-transparent underline-offset-[0.18em] transition-[text-decoration-color] duration-200 group-hover:decoration-current">
                 {nextPost.title}
               </p>
             </Link>

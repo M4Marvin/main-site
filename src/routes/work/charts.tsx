@@ -28,10 +28,10 @@ function Diagram({
           width={width}
           height={height}
           layout="constrained"
-          className="min-w-[44rem] border border-zinc-800 grayscale sm:min-w-0"
+          className="min-w-[44rem] border border-border grayscale sm:min-w-0"
         />
       </div>
-      <figcaption className="mt-2 text-center font-mono text-[12px] text-zinc-400">
+      <figcaption className="mt-2 text-center font-mono text-xs text-muted-foreground">
         {caption}
       </figcaption>
     </figure>
@@ -44,7 +44,7 @@ function FootprintChartsPage() {
       <Typeset>
         <h1>Building Footprint Charts on HTML5 Canvas</h1>
 
-        <p className="mt-2 !font-mono !text-[12px] !tracking-normal !text-zinc-400">
+        <p className="mt-2 !font-mono !text-xs !tracking-normal !text-muted-foreground">
           Founding Engineer · mFinancialCharts · Aug 2023 – Sep 2024
         </p>
 
@@ -69,7 +69,7 @@ function FootprintChartsPage() {
             height={950}
             layout="constrained"
             fallback="wsrv"
-            className="border border-zinc-800"
+            className="border border-border"
           />
           <figcaption>
             The product: per-trade footprints, imbalance zones, and indicators on raw Canvas.

@@ -10,9 +10,11 @@ export function About() {
   const education = profile.education[0]
 
   return (
-    <section id="about" className="border-t border-zinc-800 py-12">
+    <section id="about" className="border-t border-border py-12">
       <Reveal>
-        <h2 className="font-mono text-[11px] tracking-[0.14em] text-zinc-400 uppercase">About</h2>
+        <h2 className="font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
+          About
+        </h2>
 
         <div className="mt-6 flex flex-col gap-6 sm:flex-row sm:items-start sm:gap-8">
           <img
@@ -24,7 +26,7 @@ export function About() {
             decoding="async"
             className="size-24 shrink-0 rounded-full object-cover"
           />
-          <p className="max-w-[36em] text-[0.98rem] leading-relaxed text-zinc-300">
+          <p className="max-w-[36em] text-[0.98rem] leading-relaxed text-chart-2">
             I'm a senior software engineer with 3+ years building production systems end to end:
             trading infrastructure, market-data platforms, and the data layers AI agents need. At
             Morphotech Data I lead a small team delivering two B2B client engagements — rebuilding
@@ -36,7 +38,7 @@ export function About() {
           </p>
         </div>
 
-        <ul className="mt-8 max-w-[36em] space-y-3 font-mono text-[13px] leading-relaxed text-zinc-400">
+        <ul className="mt-8 max-w-[36em] space-y-3 font-mono text-[13px] leading-relaxed text-muted-foreground">
           {education && (
             <li>
               {education.degree} · {education.school} · {education.year}

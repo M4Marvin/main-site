@@ -44,7 +44,7 @@ function titleTarget(project: Project): { to?: string } {
 function Title({ project }: { project: Project }) {
   const target = titleTarget(project)
   const className =
-    "text-[1.15rem] font-medium tracking-[-0.02em] text-zinc-50 underline decoration-zinc-600 underline-offset-[0.18em] transition-[text-decoration-color] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] hover:decoration-current sm:text-xl"
+    "text-[1.15rem] font-medium tracking-[-0.02em] text-foreground underline decoration-chart-4 underline-offset-[0.18em] transition-[text-decoration-color] duration-200 ease-out hover:decoration-current sm:text-xl"
 
   if (target.to) {
     return (
@@ -54,7 +54,7 @@ function Title({ project }: { project: Project }) {
     )
   }
   return (
-    <span className="text-[1.15rem] font-medium tracking-[-0.02em] text-zinc-50 sm:text-xl">
+    <span className="text-[1.15rem] font-medium tracking-[-0.02em] text-foreground sm:text-xl">
       {project.title}
     </span>
   )
@@ -87,8 +87,8 @@ function Stats({ stats }: { stats: Stat[] }) {
     >
       {stats.map((stat) => (
         <div key={stat.label} className="flex flex-col-reverse">
-          <dt className="mt-1.5 font-mono text-[12px] text-zinc-400">{stat.label}</dt>
-          <dd className="font-mono text-[1.65rem] leading-none tabular-nums tracking-tight text-zinc-50 sm:text-[2rem]">
+          <dt className="mt-1.5 font-mono text-xs text-muted-foreground">{stat.label}</dt>
+          <dd className="font-mono text-[1.65rem] leading-none tabular-nums tracking-tight text-foreground sm:text-[2rem]">
             {stat.value}
           </dd>
         </div>
@@ -98,7 +98,9 @@ function Stats({ stats }: { stats: Stat[] }) {
 }
 
 function Caption({ children }: { children: ReactNode }) {
-  return <figcaption className="mt-2 font-mono text-[12px] text-zinc-400">{children}</figcaption>
+  return (
+    <figcaption className="mt-2 font-mono text-xs text-muted-foreground">{children}</figcaption>
+  )
 }
 
 function ProjectFigure({ project }: { project: Project }) {
@@ -124,7 +126,7 @@ function ProjectFigure({ project }: { project: Project }) {
           height={608}
           loading="lazy"
           decoding="async"
-          className="h-auto w-full border border-zinc-800"
+          className="h-auto w-full border border-border"
         />
         <Caption>Signals → ingestor → 50 execution systems → dashboard.</Caption>
       </figure>
@@ -136,7 +138,7 @@ function ProjectFigure({ project }: { project: Project }) {
   const isAcbr = project.slug === "acbr-drug-discovery"
   const width = 1600
   const height = isAcbr ? 567 : 950
-  const imgClass = "h-auto w-full border border-zinc-800"
+  const imgClass = "h-auto w-full border border-border"
 
   return (
     <figure className="mt-6">
@@ -171,16 +173,16 @@ function ProjectArticle({ project }: { project: Project }) {
         <h3>
           <Title project={project} />
         </h3>
-        <p className="font-mono text-[12px] text-zinc-400">{project.period}</p>
+        <p className="font-mono text-xs text-muted-foreground">{project.period}</p>
       </div>
 
-      <p className="mt-1 font-mono text-[12px] text-zinc-400">
+      <p className="mt-1 font-mono text-xs text-muted-foreground">
         {project.role}
         <span aria-hidden="true"> · </span>
         {project.org}
       </p>
 
-      <p className="mt-4 max-w-[36em] text-[0.98rem] leading-relaxed text-zinc-300">
+      <p className="mt-4 max-w-[36em] text-[0.98rem] leading-relaxed text-chart-2">
         {project.summary}
       </p>
 
@@ -189,7 +191,7 @@ function ProjectArticle({ project }: { project: Project }) {
       <ProjectFigure project={project} />
 
       <div className="mt-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
-        <p className="font-mono text-[12px] text-zinc-400">{project.tech.join(" · ")}</p>
+        <p className="font-mono text-xs text-muted-foreground">{project.tech.join(" · ")}</p>
         {action && <ActionLink action={action} />}
       </div>
     </article>
@@ -202,9 +204,11 @@ export function Work() {
   return (
     <section id="work" className="pt-2 pb-4">
       <Reveal>
-        <h2 className="font-mono text-[11px] tracking-[0.14em] text-zinc-400 uppercase">Work</h2>
+        <h2 className="font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
+          Work
+        </h2>
       </Reveal>
-      <div className="mt-4 divide-y divide-zinc-800">
+      <div className="mt-4 divide-y divide-border">
         {items.map((project, i) => (
           <Reveal key={project.slug} delay={i * 40}>
             <ProjectArticle project={project} />

@@ -19,30 +19,32 @@ function BlogIndex() {
   return (
     <main id="main" tabIndex={-1} className="pb-8">
       <header className="pb-10">
-        <h1 className="text-[1.65rem] font-medium tracking-[-0.02em] text-zinc-50 sm:text-[1.85rem]">
+        <h1 className="text-[1.65rem] font-medium tracking-[-0.02em] text-foreground sm:text-[1.85rem]">
           Writing
         </h1>
-        <p className="mt-3 text-[0.98rem] leading-relaxed text-zinc-400">
+        <p className="mt-3 text-[0.98rem] leading-relaxed text-muted-foreground">
           Engineering notes — recovery, hardware, and the systems on this site.
         </p>
       </header>
 
       <ul>
         {posts.map((post) => (
-          <li key={post.slug} className="border-t border-zinc-800 py-6">
+          <li key={post.slug} className="border-t border-border py-6">
             <Link to="/blog/$slug" params={{ slug: post.slug }} className="group block">
               <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                <h2 className="text-[1.05rem] font-medium tracking-[-0.015em] text-zinc-50 underline decoration-transparent underline-offset-[0.18em] transition-[text-decoration-color] duration-200 ease-[cubic-bezier(0.23,1,0.32,1)] group-hover:decoration-current">
+                <h2 className="text-[1.05rem] font-medium tracking-[-0.015em] text-foreground underline decoration-transparent underline-offset-[0.18em] transition-[text-decoration-color] duration-200 ease-out group-hover:decoration-current">
                   {post.title}
                 </h2>
-                <time dateTime={post.date} className="font-mono text-[12px] text-zinc-400">
+                <time dateTime={post.date} className="font-mono text-xs text-muted-foreground">
                   {formatDate(post.date)}
                 </time>
               </div>
-              <p className="mt-2 max-w-[36em] text-[0.95rem] leading-relaxed text-zinc-400">
+              <p className="mt-2 max-w-[36em] text-[0.95rem] leading-relaxed text-muted-foreground">
                 {post.description}
               </p>
-              <p className="mt-2 font-mono text-[12px] text-zinc-400">{post.tags.join(" · ")}</p>
+              <p className="mt-2 font-mono text-xs text-muted-foreground">
+                {post.tags.join(" · ")}
+              </p>
             </Link>
           </li>
         ))}

@@ -86,7 +86,7 @@ export function DemoVideo({ title, className }: { title: string; className?: str
         }
       }}
       className={cn(
-        "mx-auto block h-auto max-h-[36rem] w-auto max-w-full cursor-pointer border border-zinc-800 bg-zinc-950",
+        "mx-auto block h-auto max-h-[36rem] w-auto max-w-full cursor-pointer border border-border bg-background",
         className,
       )}
     />

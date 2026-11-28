@@ -1,3 +1,56 @@
 {
-  "jsPlugins": ["@shadcn/lint"]
+  "jsPlugins": ["@shadcn/lint"],
+  "rules": {
+    "shadcn/no-raw-colors": [
+      "error",
+      {
+        "allow": ["text-link"]
+      }
+    ],
+    "shadcn/no-arbitrary-values": [
+      "error",
+      {
+        "allow": [
+          "text-[13px]",
+          "text-[11px]",
+          "text-[0.98rem]",
+          "text-[0.95rem]",
+          "text-[1.05rem]",
+          "text-[1.15rem]",
+          "text-[1.35rem]",
+          "text-[1.65rem]",
+          "text-[1.75rem]",
+          "text-[0.8rem]",
+          "text-[1.85rem]",
+          "text-[2rem]",
+          "text-[2.35rem]",
+          "text-[0.85em]",
+          "tracking-[-0.02em]",
+          "tracking-[-0.015em]",
+          "tracking-[-0.04em]",
+          "tracking-[0.02em]",
+          "tracking-[0.14em]",
+          "leading-[1.35]",
+          "leading-[1.28]",
+          "underline-offset-[0.18em]",
+          "transition-[text-decoration-color]",
+          "max-w-[36em]",
+          "max-w-[32em]",
+          "max-w-[38rem]",
+          "max-w-[40rem]",
+          "max-w-[34rem]",
+          "max-w-[68rem]",
+          "max-w-[45%]",
+          "min-w-[44rem]",
+          "max-h-[36rem]",
+          "rounded-[min(var(--radius-md),10px)]",
+          "rounded-[min(var(--radius-md),12px)]",
+          "bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)]",
+          "right-[-0.65rem]",
+          "z-[5500]",
+          "z-[6000]"
+        ]
+      }
+    ]
+  }
 }

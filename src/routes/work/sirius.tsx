@@ -13,10 +13,10 @@ function SiriusPage() {
       <Typeset>
         <h1>Sirius — Algorithmic Trading Infrastructure</h1>
 
-        <p className="mt-2 !font-mono !text-[12px] !tracking-normal !text-zinc-400">
+        <p className="mt-2 !font-mono !text-xs !tracking-normal !text-muted-foreground">
           Algorithmic Trading Infrastructure Engineer · Sirius International Holding
         </p>
-        <p className="!mt-1 !font-mono !text-[12px] !tracking-normal !text-zinc-400">
+        <p className="!mt-1 !font-mono !text-xs !tracking-normal !text-muted-foreground">
           Abu Dhabi, UAE · Apr 2025 – Feb 2026
         </p>
 
@@ -37,7 +37,7 @@ function SiriusPage() {
 
         <figure className="my-8 not-prose">
           <DemoVideo title="Sirius — algorithmic trading infrastructure, 25 second walkthrough" />
-          <figcaption className="mx-auto mt-2 max-w-[34rem] text-center font-mono text-[12px] text-zinc-400">
+          <figcaption className="mx-auto mt-2 max-w-[34rem] text-center font-mono text-xs text-muted-foreground">
             The pipeline on video — signals → ingestor (auth · validate · route) → 50 execution
             systems → dashboard. 25s, looping, silent. Transcript: signals arrive at the ingestor,
             are authenticated and validated, route to the 50 execution systems, and report on the

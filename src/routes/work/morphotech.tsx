@@ -12,10 +12,10 @@ function MorphotechPage() {
       <Typeset>
         <h1>Morphotech Data — Client Data to Agent Tools</h1>
 
-        <p className="mt-2 !font-mono !text-[12px] !tracking-normal !text-zinc-400">
+        <p className="mt-2 !font-mono !text-xs !tracking-normal !text-muted-foreground">
           Senior Software Engineer · Morphotech Data
         </p>
-        <p className="!mt-1 !font-mono !text-[12px] !tracking-normal !text-zinc-400">
+        <p className="!mt-1 !font-mono !text-xs !tracking-normal !text-muted-foreground">
           Remote · Apr 2026 – Present
         </p>
 
@@ -27,7 +27,7 @@ function MorphotechPage() {
 
         <figure className="my-8 not-prose">
           <RebuildFlow />
-          <figcaption className="mt-2 font-mono text-[12px] text-zinc-400">
+          <figcaption className="mt-2 font-mono text-xs text-muted-foreground">
             From messy client data to agent-ready tools.
           </figcaption>
         </figure>

@@ -28,10 +28,10 @@ function Diagram({
           width={width}
           height={height}
           layout="constrained"
-          className="min-w-[44rem] border border-zinc-800 grayscale sm:min-w-0"
+          className="min-w-[44rem] border border-border grayscale sm:min-w-0"
         />
       </div>
-      <figcaption className="mt-2 text-center font-mono text-[12px] text-zinc-400">
+      <figcaption className="mt-2 text-center font-mono text-xs text-muted-foreground">
         {caption}
       </figcaption>
     </figure>

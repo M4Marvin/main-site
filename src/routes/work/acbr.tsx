@@ -11,10 +11,10 @@ function AcbrPage() {
       <Typeset>
         <h1>ACBR Drug Discovery Web Server</h1>
 
-        <p className="mt-2 !font-mono !text-[12px] !tracking-normal !text-zinc-400">
+        <p className="mt-2 !font-mono !text-xs !tracking-normal !text-muted-foreground">
           Sole Engineer — ML &amp; Web Platform · ACBR, University of Delhi
         </p>
-        <p className="!mt-1 !font-mono !text-[12px] !tracking-normal !text-zinc-400">
+        <p className="!mt-1 !font-mono !text-xs !tracking-normal !text-muted-foreground">
           New Delhi, India · Sep 2024 – Mar 2025
         </p>
 
