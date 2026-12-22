@@ -75,8 +75,7 @@ export const profile: Profile = {
   linkedin: "https://www.linkedin.com/in/marvin-v-prakash/",
   website: "https://m4marvin.com",
   resumeUrl: "https://files.m4marvin.com/resume/Marvin%20V%20Prakash%20-%20Resume.pdf",
-  resumeIndiaUrl:
-    "https://files.m4marvin.com/resume/Marvin%20V%20Prakash%20-%20Resume%20-%20India.pdf",
+  resumeIndiaUrl: "https://resume.m4marvin.com/marvin-v-prakash-resume-india.pdf",
   education: [
     {
       degree: "B.Tech + M.S. Dual Degree — Computer Science & Engineering + Computational Biology",
