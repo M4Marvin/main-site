@@ -40,6 +40,14 @@ export function Hero() {
           >
             Resume ↗
           </a>
+          <a
+            href={profile.resumeIndiaUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="text-link"
+          >
+            Resume (India) ↗
+          </a>
           <a href="/#work" className="text-link">
             Selected work →
           </a>

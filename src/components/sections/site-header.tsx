@@ -46,6 +46,17 @@ export function SiteHeader() {
             ↗
           </span>
         </a>
+        <a
+          href={profile.resumeIndiaUrl}
+          target="_blank"
+          rel="noopener noreferrer"
+          className={navItem}
+        >
+          Resume (India)
+          <span aria-hidden="true" className="ext-hint ml-1 text-muted-foreground">
+            ↗
+          </span>
+        </a>
       </nav>
     </header>
   )
