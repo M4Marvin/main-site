@@ -1,4 +1,5 @@
 import { useState } from "react"
+import { ArrowRight, ArrowUpRight } from "lucide-react"
 import { profile, shippedSystems } from "@/lib/portfolio-data"
 import { Reveal } from "@/components/ui/reveal"
 import { cn } from "@/lib/utils"
@@ -22,7 +23,28 @@ const pipelineStages = [
   { name: "06 PipeWire / WASAPI", detail: "Native Linux PipeWire & Windows WASAPI" },
 ]
 
-const meterBars = [28, 44, 62, 38, 74, 56, 88, 66, 92, 70, 48, 80, 58, 36, 52, 24]
+const vuLevels = [
+  0.18, 0.34, 0.52, 0.46, 0.28, 0.62, 0.78, 0.71, 0.55, 0.4, 0.66, 0.82, 0.74, 0.58, 0.42, 0.3,
+  0.48, 0.64, 0.52, 0.38, 0.26, 0.44, 0.32, 0.2,
+]
+
+const vuTicks = [
+  { label: "-48", x: 14, anchor: "start" as const },
+  { label: "-24", x: 110, anchor: "middle" as const },
+  { label: "-12", x: 180, anchor: "middle" as const },
+  { label: "-6", x: 248, anchor: "middle" as const },
+  { label: "0 dBFS", x: 345, anchor: "end" as const },
+]
+
+function InlineArrow() {
+  return (
+    <ArrowRight
+      className="inline-block size-3 align-text-bottom"
+      strokeWidth={1.75}
+      aria-hidden="true"
+    />
+  )
+}
 
 function SegmentButton({
   active,
@@ -99,14 +121,52 @@ function AudioPipelineInspector() {
               </p>
               <p className="mt-1 text-[11px] text-chart-2">{activeStage.detail}</p>
             </div>
-            <div className="mt-3 flex h-10 items-end gap-1" aria-hidden="true">
-              {meterBars.map((height, index) => (
-                <span
-                  key={index}
-                  className={cn("flex-1 rounded-sm", index % 3 === 0 ? "bg-chart-4" : "bg-signal")}
-                  style={{ height: `${height}%` }}
-                />
-              ))}
+            <div
+              className="mt-3 rounded-sm border border-border bg-surface px-3 py-2.5"
+              aria-hidden="true"
+            >
+              <svg viewBox="0 0 360 78" className="h-auto w-full">
+                {vuTicks.map((tick) => (
+                  <g key={tick.label}>
+                    <line
+                      x1={tick.x}
+                      y1={13}
+                      x2={tick.x}
+                      y2={17}
+                      stroke="var(--muted-foreground)"
+                      strokeWidth={1}
+                    />
+                    <text
+                      x={tick.x}
+                      y={9}
+                      textAnchor={tick.anchor}
+                      fill="var(--muted-foreground)"
+                      fontSize={7}
+                      fontFamily="var(--font-mono)"
+                    >
+                      {tick.label}
+                    </text>
+                  </g>
+                ))}
+                {vuLevels.map((level, index) => {
+                  const x = 14 + index * 14
+                  const height = level * 48
+                  return (
+                    <g key={index}>
+                      <rect x={x} y={26} width={9} height={48} rx={1} fill="var(--chart-5)" />
+                      <rect
+                        x={x}
+                        y={74 - height}
+                        width={9}
+                        height={height}
+                        rx={1}
+                        fill="var(--signal)"
+                      />
+                    </g>
+                  )
+                })}
+                <line x1={14} y1={74} x2={345} y2={74} stroke="var(--border)" strokeWidth={1} />
+              </svg>
             </div>
             <p className="mt-1.5 text-[11px] text-muted-foreground">
               48 kHz · 10 ms Opus frames · 32-slot jitter buffer
@@ -180,10 +240,12 @@ function SwapdockInspector() {
               onClick={() => setSlot(slot === "green" ? "blue" : "green")}
               className="btn-secondary rounded-sm px-2.5 py-1.5 text-[11px]"
             >
-              Swap slot{" "}
-              <span aria-hidden="true" className="action-hint">
-                →
-              </span>
+              Swap slot
+              <ArrowRight
+                className="action-hint size-3 shrink-0"
+                strokeWidth={1.75}
+                aria-hidden="true"
+              />
             </button>
           </div>
           <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
@@ -210,7 +272,8 @@ function SwapdockInspector() {
             </div>
           </div>
           <p className="mt-3 text-[11px] leading-[1.35] text-muted-foreground">
-            start free port → health gate → flip nginx → drain keepalive → stop old
+            start free port <InlineArrow /> health gate <InlineArrow /> flip nginx <InlineArrow />{" "}
+            drain keepalive <InlineArrow /> stop old
           </p>
           <p className="mt-1.5 text-[11px] leading-[1.35] text-chart-2">
             TOML: temp -&gt; fsync -&gt; rename -&gt; dir fsync · crash journal
@@ -222,7 +285,9 @@ function SwapdockInspector() {
             <p className="text-[11px] tracking-[0.08em] text-foreground uppercase">Non-root API</p>
             <p className="mt-1 text-[11px] text-chart-2">token &gt;=16 · HttpOnly · X-CSRF-Token</p>
           </div>
-          <p className="py-2 text-center text-[11px] text-muted-foreground">→ Unix socket →</p>
+          <p className="py-2 text-center text-[11px] text-muted-foreground">
+            <InlineArrow /> Unix socket <InlineArrow />
+          </p>
           <div className="rounded-sm border border-border bg-surface px-3 py-2.5">
             <p className="text-[11px] tracking-[0.08em] text-foreground uppercase">Root Broker</p>
             <p className="mt-1 text-[11px] leading-[1.35] text-chart-2">
@@ -254,12 +319,14 @@ export function ShippedSystems() {
             href={profile.codeUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-link font-mono text-[13px]"
+            className="inline-action-link font-mono text-[13px]"
           >
-            Browse git.m4marvin.com
-            <span aria-hidden="true" className="ext-hint ml-1">
-              ↗
-            </span>
+            <span className="link-label">Browse git.m4marvin.com</span>
+            <ArrowUpRight
+              className="ext-hint size-3 shrink-0"
+              strokeWidth={1.75}
+              aria-hidden="true"
+            />
           </a>
         </div>
       </Reveal>
@@ -274,12 +341,14 @@ export function ShippedSystems() {
                   href={omamic.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-link font-mono text-[13px]"
+                  className="inline-action-link font-mono text-[13px]"
                 >
-                  omamic.m4marvin.com
-                  <span aria-hidden="true" className="ext-hint ml-1">
-                    ↗
-                  </span>
+                  <span className="link-label">omamic.m4marvin.com</span>
+                  <ArrowUpRight
+                    className="ext-hint size-3 shrink-0"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
                 </a>
               </div>
               <p className="mt-1 font-mono text-[11px] tracking-[0.08em] text-muted-foreground uppercase">
@@ -329,23 +398,27 @@ export function ShippedSystems() {
                   href={swapdock.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-link"
+                  className="inline-action-link"
                 >
-                  swapdock.m4marvin.com
-                  <span aria-hidden="true" className="ext-hint ml-1">
-                    ↗
-                  </span>
+                  <span className="link-label">swapdock.m4marvin.com</span>
+                  <ArrowUpRight
+                    className="ext-hint size-3 shrink-0"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
                 </a>
                 <a
                   href={swapdock.repo}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="text-link"
+                  className="inline-action-link"
                 >
-                  Source
-                  <span aria-hidden="true" className="ext-hint ml-1">
-                    ↗
-                  </span>
+                  <span className="link-label">Source</span>
+                  <ArrowUpRight
+                    className="ext-hint size-3 shrink-0"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
                 </a>
               </span>
             </div>
@@ -385,12 +458,14 @@ export function ShippedSystems() {
                 href={forgeFront.repo}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-link font-mono text-[13px]"
+                className="inline-action-link font-mono text-[13px]"
               >
-                git.m4marvin.com
-                <span aria-hidden="true" className="ext-hint ml-1">
-                  ↗
-                </span>
+                <span className="link-label">git.m4marvin.com</span>
+                <ArrowUpRight
+                  className="ext-hint size-3 shrink-0"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
               </a>
             </div>
             <p className="mt-1 font-mono text-[11px] tracking-[0.08em] text-muted-foreground uppercase">

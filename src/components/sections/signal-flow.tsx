@@ -1,3 +1,5 @@
+import { ArrowDown, ArrowRight } from "lucide-react"
+
 type FlowStep = { index: string; title: string; note: string }
 
 const REBUILD_STEPS: FlowStep[] = [
@@ -15,9 +17,15 @@ function CompactFlow({ steps }: { steps: FlowStep[] }) {
           key={step.index}
           className="rounded-sm border border-border-strong/80 bg-background px-3.5 py-3"
         >
-          <p className="font-mono text-[10px] tabular-nums text-muted-foreground">
+          <p className="flex items-center font-mono text-[10px] tabular-nums text-muted-foreground">
             {step.index}
-            {i < steps.length - 1 && <span className="ml-1 text-foreground">→</span>}
+            {i < steps.length - 1 && (
+              <ArrowRight
+                className="ml-1 size-3 text-foreground"
+                strokeWidth={2}
+                aria-hidden="true"
+              />
+            )}
           </p>
           <p className="mt-1 text-sm font-medium tracking-[-0.015em] text-foreground whitespace-nowrap">
             {step.title}
@@ -47,8 +55,16 @@ function Flow({ steps }: { steps: FlowStep[] }) {
               className="pipeline-arrow flex justify-center py-0.5 sm:absolute sm:top-1/2 sm:right-0 sm:z-10 sm:translate-x-1/2 sm:-translate-y-1/2 sm:py-0"
             >
               <span className="flex size-6 items-center justify-center rounded-full border border-border-strong bg-surface-elevated font-mono text-xs font-medium text-foreground">
-                <span className="sm:hidden">↓</span>
-                <span className="hidden sm:inline">→</span>
+                <ArrowDown
+                  className="size-3.5 text-foreground sm:hidden"
+                  strokeWidth={2}
+                  aria-hidden="true"
+                />
+                <ArrowRight
+                  className="hidden size-3.5 text-foreground sm:block"
+                  strokeWidth={2}
+                  aria-hidden="true"
+                />
               </span>
             </span>
           )}
@@ -69,7 +85,13 @@ export function RebuildFlow({ compact = false }: { compact?: boolean }) {
             LEGAL DEFECT PIPELINE
           </p>
           <p className="mt-1 font-mono text-xs tabular-nums text-foreground">
-            days–weeks → 1–2 days · ~40% less case time
+            days–weeks{" "}
+            <ArrowRight
+              className="inline-block size-3 align-text-bottom"
+              strokeWidth={1.75}
+              aria-hidden="true"
+            />{" "}
+            1–2 days · ~40% less case time
           </p>
         </div>
         <div className="rounded-sm border border-border bg-background px-3.5 py-2.5">
@@ -77,7 +99,13 @@ export function RebuildFlow({ compact = false }: { compact?: boolean }) {
             MECHANICAL REVIEW PIPELINE
           </p>
           <p className="mt-1 font-mono text-xs tabular-nums text-foreground">
-            ~3 weeks → 2–4 days · up to 87% faster
+            ~3 weeks{" "}
+            <ArrowRight
+              className="inline-block size-3 align-text-bottom"
+              strokeWidth={1.75}
+              aria-hidden="true"
+            />{" "}
+            2–4 days · up to 87% faster
           </p>
         </div>
       </div>

@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router"
+import { ArrowUpRight } from "lucide-react"
 import { profile } from "@/lib/portfolio-data"
 
 const workLinks = [
@@ -28,46 +29,66 @@ export function Footer() {
               href={profile.resumeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="nav-link"
+              className="inline-action-link"
             >
-              Resume
-              <span aria-hidden="true" className="ext-hint ml-1">
-                ↗
-              </span>
+              <span className="link-label">Resume</span>
+              <ArrowUpRight
+                className="ext-hint size-3 shrink-0 opacity-75"
+                strokeWidth={1.75}
+                aria-hidden="true"
+              />
             </a>
             <a
               href={profile.codeUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="nav-link"
+              className="inline-action-link"
             >
-              Code
-              <span aria-hidden="true" className="ext-hint ml-1">
-                ↗
-              </span>
+              <span className="link-label">Code</span>
+              <ArrowUpRight
+                className="ext-hint size-3 shrink-0 opacity-75"
+                strokeWidth={1.75}
+                aria-hidden="true"
+              />
             </a>
-            <a href={profile.github} target="_blank" rel="noopener noreferrer" className="nav-link">
-              GitHub
-              <span aria-hidden="true" className="ext-hint ml-1">
-                ↗
-              </span>
+            <a
+              href={profile.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-action-link"
+            >
+              <span className="link-label">GitHub</span>
+              <ArrowUpRight
+                className="ext-hint size-3 shrink-0 opacity-75"
+                strokeWidth={1.75}
+                aria-hidden="true"
+              />
             </a>
             <a
               href={profile.linkedin}
               target="_blank"
               rel="noopener noreferrer"
-              className="nav-link"
+              className="inline-action-link"
             >
-              LinkedIn
-              <span aria-hidden="true" className="ext-hint ml-1">
-                ↗
-              </span>
+              <span className="link-label">LinkedIn</span>
+              <ArrowUpRight
+                className="ext-hint size-3 shrink-0 opacity-75"
+                strokeWidth={1.75}
+                aria-hidden="true"
+              />
             </a>
-            <a href={profile.xUrl} target="_blank" rel="noopener noreferrer" className="nav-link">
-              X
-              <span aria-hidden="true" className="ext-hint ml-1">
-                ↗
-              </span>
+            <a
+              href={profile.xUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-action-link"
+            >
+              <span className="link-label">X</span>
+              <ArrowUpRight
+                className="ext-hint size-3 shrink-0 opacity-75"
+                strokeWidth={1.75}
+                aria-hidden="true"
+              />
             </a>
           </nav>
         </div>
@@ -102,12 +123,14 @@ export function Footer() {
                   href="https://omamic.m4marvin.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="nav-link"
+                  className="inline-action-link"
                 >
-                  omamic
-                  <span aria-hidden="true" className="ext-hint ml-1">
-                    ↗
-                  </span>
+                  <span className="link-label">omamic</span>
+                  <ArrowUpRight
+                    className="ext-hint size-3 shrink-0 opacity-75"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
                 </a>
               </li>
               <li>
@@ -115,12 +138,14 @@ export function Footer() {
                   href="https://swapdock.m4marvin.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="nav-link"
+                  className="inline-action-link"
                 >
-                  swapdock
-                  <span aria-hidden="true" className="ext-hint ml-1">
-                    ↗
-                  </span>
+                  <span className="link-label">swapdock</span>
+                  <ArrowUpRight
+                    className="ext-hint size-3 shrink-0 opacity-75"
+                    strokeWidth={1.75}
+                    aria-hidden="true"
+                  />
                 </a>
               </li>
             </ul>
@@ -133,12 +158,14 @@ export function Footer() {
           href="https://swapdock.m4marvin.com"
           target="_blank"
           rel="noopener noreferrer"
-          className="nav-link"
+          className="inline-action-link"
         >
-          Deployed via swapdock
-          <span aria-hidden="true" className="ext-hint ml-1">
-            ↗
-          </span>
+          <span className="link-label">Deployed via swapdock</span>
+          <ArrowUpRight
+            className="ext-hint size-3 shrink-0 opacity-75"
+            strokeWidth={1.75}
+            aria-hidden="true"
+          />
         </a>
       </div>
     </footer>

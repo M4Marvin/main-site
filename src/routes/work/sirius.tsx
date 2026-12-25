@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router"
+import { ArrowLeft } from "lucide-react"
 import { Typeset } from "@/components/ui/typeset"
 import { DemoVideo } from "@/components/ui/demo-video"
 import { profile } from "@/lib/portfolio-data"
@@ -12,8 +13,13 @@ function SiriusPage() {
     <main id="main" tabIndex={-1} className="pb-8">
       <Typeset>
         <p className="mb-4">
-          <Link to="/" className="text-link font-mono text-xs">
-            ← Home
+          <Link to="/" className="inline-action-link font-mono text-xs">
+            <ArrowLeft
+              className="back-hint size-3.5 shrink-0"
+              strokeWidth={1.75}
+              aria-hidden="true"
+            />
+            <span className="link-label">Home</span>
           </Link>
         </p>
 
@@ -62,12 +68,10 @@ function SiriusPage() {
         </p>
 
         <figure className="my-8 not-prose">
-          <DemoVideo title="Sirius — algorithmic trading infrastructure, 25 second walkthrough" />
+          <DemoVideo title="Sirius — algorithmic trading infrastructure, 10 second architectural walkthrough" />
           <figcaption className="mx-auto mt-2 max-w-[34rem] text-center font-mono text-xs text-muted-foreground">
-            The pipeline on video — signals → ingestor (auth · validate · route) → 50 Windows MT5
-            hosts → dashboard. 25s, looping, silent. Transcript: signals arrive at the ingestor, are
-            authenticated and validated, route to the 50 Windows MT5 hosts, and report on the
-            dashboard.
+            Architectural walkthrough (10s, looping, silent): Cloudflare ingress → The Ingestor
+            (auth · validate · rate limit) → 5 broker rails → 50 Windows MT5 hosts on AWS.
           </figcaption>
         </figure>
 

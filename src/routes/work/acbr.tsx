@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router"
+import { ArrowLeft } from "lucide-react"
 import { Typeset } from "@/components/ui/typeset"
 
 export const Route = createFileRoute("/work/acbr")({
@@ -10,8 +11,13 @@ function AcbrPage() {
     <main id="main" tabIndex={-1} className="pb-8">
       <Typeset>
         <p className="mb-4">
-          <Link to="/" className="text-link font-mono text-xs">
-            ← Home
+          <Link to="/" className="inline-action-link font-mono text-xs">
+            <ArrowLeft
+              className="back-hint size-3.5 shrink-0"
+              strokeWidth={1.75}
+              aria-hidden="true"
+            />
+            <span className="link-label">Home</span>
           </Link>
         </p>
 

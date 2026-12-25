@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react"
 import { profile } from "@/lib/portfolio-data"
 import { Reveal } from "@/components/ui/reveal"
 
@@ -30,10 +31,12 @@ export function Hero() {
                 rel="noopener noreferrer"
                 className="btn-primary rounded-sm px-3.5 py-2 font-medium"
               >
-                Resume{" "}
-                <span aria-hidden="true" className="ext-hint">
-                  ↗
-                </span>
+                Resume
+                <ArrowUpRight
+                  className="ext-hint size-3.5 shrink-0"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
               </a>
               <a
                 href={profile.codeUrl}
@@ -41,10 +44,12 @@ export function Hero() {
                 rel="noopener noreferrer"
                 className="btn-secondary rounded-sm px-3.5 py-2"
               >
-                Code{" "}
-                <span aria-hidden="true" className="ext-hint text-muted-foreground">
-                  ↗
-                </span>
+                Code
+                <ArrowUpRight
+                  className="ext-hint size-3.5 shrink-0"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
               </a>
               <a
                 href={profile.github}
@@ -52,21 +57,23 @@ export function Hero() {
                 rel="noopener noreferrer"
                 className="btn-secondary rounded-sm px-3.5 py-2"
               >
-                GitHub{" "}
-                <span aria-hidden="true" className="ext-hint text-muted-foreground">
-                  ↗
-                </span>
+                GitHub
+                <ArrowUpRight
+                  className="ext-hint size-3.5 shrink-0"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
               </a>
               <a
                 href={`mailto:${profile.email}`}
-                className="group ml-1 inline-flex items-center gap-1 font-mono text-[13px] text-muted-foreground transition-colors duration-150 hover:text-foreground"
+                className="inline-action-link group ml-1 font-mono text-[13px]"
               >
-                <span className="underline decoration-chart-4 underline-offset-[0.18em] group-hover:decoration-foreground">
-                  Email
-                </span>
-                <span aria-hidden="true" className="ext-hint">
-                  ↗
-                </span>
+                <span className="link-label">Email</span>
+                <ArrowUpRight
+                  className="ext-hint size-3.5 shrink-0"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
               </a>
             </div>
           </Reveal>

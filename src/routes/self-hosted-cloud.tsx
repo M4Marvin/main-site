@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router"
+import { ArrowLeft, ArrowUpRight } from "lucide-react"
 import { Image } from "@unpic/react"
 import { Typeset } from "@/components/ui/typeset"
 
@@ -48,8 +49,13 @@ function SelfHostedCloudPage() {
     <main id="main" tabIndex={-1} className="pb-8">
       <Typeset>
         <p className="mb-4">
-          <Link to="/" className="text-link font-mono text-xs">
-            ← Home
+          <Link to="/" className="inline-action-link font-mono text-xs">
+            <ArrowLeft
+              className="back-hint size-3.5 shrink-0"
+              strokeWidth={1.75}
+              aria-hidden="true"
+            />
+            <span className="link-label">Home</span>
           </Link>
         </p>
 
@@ -417,24 +423,60 @@ function SelfHostedCloudPage() {
 
         <p>
           Verified public endpoints:{" "}
-          <a href="https://git.m4marvin.com" target="_blank" rel="noopener noreferrer">
-            git.m4marvin.com
-            <span aria-hidden="true"> ↗</span>
+          <a
+            href="https://git.m4marvin.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-action-link"
+          >
+            <span className="link-label">git.m4marvin.com</span>
+            <ArrowUpRight
+              className="ext-hint inline-block size-3.5 align-text-bottom"
+              strokeWidth={1.75}
+              aria-hidden="true"
+            />
           </a>
           ,{" "}
-          <a href="https://omamic.m4marvin.com" target="_blank" rel="noopener noreferrer">
-            omamic.m4marvin.com
-            <span aria-hidden="true"> ↗</span>
+          <a
+            href="https://omamic.m4marvin.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-action-link"
+          >
+            <span className="link-label">omamic.m4marvin.com</span>
+            <ArrowUpRight
+              className="ext-hint inline-block size-3.5 align-text-bottom"
+              strokeWidth={1.75}
+              aria-hidden="true"
+            />
           </a>
           ,{" "}
-          <a href="https://swapdock.m4marvin.com" target="_blank" rel="noopener noreferrer">
-            swapdock.m4marvin.com
-            <span aria-hidden="true"> ↗</span>
+          <a
+            href="https://swapdock.m4marvin.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-action-link"
+          >
+            <span className="link-label">swapdock.m4marvin.com</span>
+            <ArrowUpRight
+              className="ext-hint inline-block size-3.5 align-text-bottom"
+              strokeWidth={1.75}
+              aria-hidden="true"
+            />
           </a>
           , and{" "}
-          <a href="https://charts.m4marvin.com" target="_blank" rel="noopener noreferrer">
-            charts.m4marvin.com
-            <span aria-hidden="true"> ↗</span>
+          <a
+            href="https://charts.m4marvin.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-action-link"
+          >
+            <span className="link-label">charts.m4marvin.com</span>
+            <ArrowUpRight
+              className="ext-hint inline-block size-3.5 align-text-bottom"
+              strokeWidth={1.75}
+              aria-hidden="true"
+            />
           </a>
           .
         </p>

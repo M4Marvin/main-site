@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router"
+import { ArrowRight, ArrowUpRight } from "lucide-react"
 import { profile } from "@/lib/portfolio-data"
 import { Reveal } from "@/components/ui/reveal"
 
@@ -59,9 +60,14 @@ export function About() {
                 href={profile.paperUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="text-link mt-2 inline-block"
+                className="inline-action-link mt-2"
               >
-                Repository ↗
+                <span className="link-label">Repository</span>
+                <ArrowUpRight
+                  className="ext-hint size-3 shrink-0"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
               </a>
             </div>
 
@@ -71,8 +77,13 @@ export function About() {
                 Hetzner VPS + home compute box behind Cloudflare Tunnel and Tailscale, zero exposed
                 app ports.
               </p>
-              <Link to="/self-hosted-cloud" className="text-link mt-2 inline-block">
-                Read architecture →
+              <Link to="/self-hosted-cloud" className="inline-action-link mt-2">
+                <span className="link-label">Read architecture</span>
+                <ArrowRight
+                  className="action-hint size-3 shrink-0"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
               </Link>
             </div>
           </div>

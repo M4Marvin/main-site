@@ -64,6 +64,7 @@
           "max-w-[72rem]",
           "min-w-[36rem]",
           "transition-[border-color,color]",
+          "transition-[border-color,background-color]",
           "transition-[border-color,background-color,color]"
         ]
       }

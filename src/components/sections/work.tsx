@@ -1,9 +1,12 @@
 import { Link } from "@tanstack/react-router"
+import { ArrowRight, ArrowUpRight } from "lucide-react"
 import type { ReactNode } from "react"
 import { projects } from "@/lib/portfolio-data"
 import type { Project, Stat } from "@/lib/portfolio-data"
 import { Reveal } from "@/components/ui/reveal"
 import { RebuildFlow } from "@/components/sections/signal-flow"
+import { SiriusVisual } from "@/components/sections/sirius-visual"
+import { ChartsVisual } from "@/components/sections/charts-visual"
 
 type Action = { label: string; to: string }
 
@@ -28,8 +31,16 @@ function Title({ project }: { project: Project }) {
 
 function ActionLink({ action }: { action: Action }) {
   return (
-    <Link to={action.to} className="text-link font-mono text-[13px]">
-      {action.label} <span className="action-hint">→</span>
+    <Link
+      to={action.to}
+      className="inline-action-link inline-flex items-center gap-1 font-mono text-[13px]"
+    >
+      <span className="text-link link-label">{action.label}</span>
+      <ArrowRight
+        className="action-hint size-3.5 shrink-0 text-muted-foreground"
+        strokeWidth={1.75}
+        aria-hidden="true"
+      />
     </Link>
   )
 }
@@ -42,11 +53,13 @@ function Stats({ stats }: { stats: Stat[] }) {
       }`}
     >
       {stats.map((stat) => (
-        <div key={stat.label} className="flex flex-col-reverse">
-          <dt className="mt-1 text-[11px] text-muted-foreground">{stat.label}</dt>
-          <dd className="font-mono text-base sm:text-lg leading-tight tabular-nums tracking-tight text-foreground whitespace-nowrap">
+        <div key={stat.label} className="flex flex-col">
+          <dd className="font-mono text-base leading-tight tracking-tight whitespace-nowrap text-foreground tabular-nums sm:text-lg">
             {stat.value}
           </dd>
+          <dt className="mt-1 font-mono text-[11px] leading-snug text-muted-foreground">
+            {stat.label}
+          </dt>
         </div>
       ))}
     </dl>
@@ -76,16 +89,10 @@ function ProjectFigure({ project }: { project: Project }) {
   if (project.slug === "sirius-trading-platform") {
     return (
       <figure className="md:col-span-7">
-        <img
-          src="/sirius-card.webp"
-          alt="Sirius pipeline: signals, ingestor, Windows MT5 hosts, and the desk dashboard"
-          width={1080}
-          height={608}
-          decoding="async"
-          className="h-auto w-full border border-border bg-surface"
-        />
+        <SiriusVisual />
         <Caption>
-          Signals → ingestor (auth · validate · route) → 50 Windows MT5 hosts → desk dashboard.
+          Interactive architecture: 50 Windows MT5 hosts across 5 brokers behind Cloudflare and the
+          signal ingestor.
         </Caption>
       </figure>
     )
@@ -112,16 +119,9 @@ function ProjectFigure({ project }: { project: Project }) {
   if (project.slug === "mfinancialcharts") {
     return (
       <figure className="md:col-span-7">
-        <img
-          src="https://files.m4marvin.com/media/charts_app/1.png"
-          alt="Per-trade footprint chart with imbalance zones, Bollinger Bands, and ROC pane"
-          width={1600}
-          height={950}
-          decoding="async"
-          className="h-auto w-full border border-border bg-surface"
-        />
+        <ChartsVisual />
         <Caption>
-          Per-trade footprint chart with imbalance zones, Bollinger Bands, and ROC pane.
+          Two-layer HTML5 Canvas specimen (hover for crosshair) and authentic production capture.
         </Caption>
       </figure>
     )
@@ -149,9 +149,16 @@ function ProjectArticle({ project }: { project: Project }) {
 
         {project.stats && project.stats.length > 0 && <Stats stats={project.stats} />}
 
-        <p className="mt-4 font-mono text-[11px] text-muted-foreground">
-          {project.tech.join(" · ")}
-        </p>
+        <ul className="mt-4 flex flex-wrap gap-1.5" aria-label="Technologies">
+          {project.tech.map((item) => (
+            <li
+              key={item}
+              className="tech-chip rounded-sm border border-border bg-background px-1.5 py-0.5 font-mono text-[10px] leading-snug text-muted-foreground"
+            >
+              {item}
+            </li>
+          ))}
+        </ul>
 
         <div className="mt-4 flex flex-wrap items-center gap-5 font-mono text-[13px]">
           <ActionLink action={{ label: "Case study", to: caseStudyTarget(project) }} />
@@ -160,9 +167,14 @@ function ProjectArticle({ project }: { project: Project }) {
               href="https://charts.m4marvin.com"
               target="_blank"
               rel="noopener noreferrer"
-              className="text-link font-mono text-[13px]"
+              className="inline-action-link inline-flex items-center gap-1 font-mono text-[13px]"
             >
-              Live demo <span className="ext-hint">↗</span>
+              <span className="text-link link-label">Live demo</span>
+              <ArrowUpRight
+                className="ext-hint size-3.5 shrink-0 text-muted-foreground"
+                strokeWidth={1.75}
+                aria-hidden="true"
+              />
             </a>
           )}
         </div>

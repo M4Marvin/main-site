@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router"
+import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react"
 import { Image } from "@unpic/react"
 import { Typeset } from "@/components/ui/typeset"
 
@@ -48,8 +49,13 @@ function FootprintChartsPage() {
     <main id="main" tabIndex={-1} className="pb-8">
       <Typeset>
         <p className="mb-4">
-          <Link to="/" className="text-link font-mono text-xs">
-            ← Home
+          <Link to="/" className="inline-action-link font-mono text-xs">
+            <ArrowLeft
+              className="back-hint size-3.5 shrink-0"
+              strokeWidth={1.75}
+              aria-hidden="true"
+            />
+            <span className="link-label">Home</span>
           </Link>
         </p>
 
@@ -67,9 +73,18 @@ function FootprintChartsPage() {
           and single downloaded files holding ~10M trades. The charting engine renders per-trade
           footprints at p99 60 fps on Firefox and Chrome with thousands of objects on screen; the
           frame-time budget is 16.7 ms. The public live demo instance is at{" "}
-          <a href="https://charts.m4marvin.com" target="_blank" rel="noopener noreferrer">
-            charts.m4marvin.com
-            <span aria-hidden="true"> ↗</span>
+          <a
+            href="https://charts.m4marvin.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-action-link"
+          >
+            <span className="link-label">charts.m4marvin.com</span>
+            <ArrowUpRight
+              className="ext-hint inline-block size-3.5 align-text-bottom"
+              strokeWidth={1.75}
+              aria-hidden="true"
+            />
           </a>
           .
         </p>
@@ -106,16 +121,51 @@ function FootprintChartsPage() {
           The repo is two halves. <code>backend/</code> is a Python data platform (FastAPI + Polars
           + Typer + Parquet). <code>mFinancialCharts/</code> is a React 18 + TypeScript frontend
           with no charting libraries &mdash; every renderer is raw HTML5 Canvas. The data path runs:
-          exchange APIs (Binance, Bybit) &rarr; raw trades &rarr; Parquet data lake &rarr; FastAPI
-          &rarr; TanStack Query &rarr; Zustand &rarr; Canvas renderer.
+          exchange APIs (Binance, Bybit){" "}
+          <ArrowRight
+            className="inline-block size-3 align-text-bottom"
+            strokeWidth={1.75}
+            aria-hidden="true"
+          />{" "}
+          raw trades{" "}
+          <ArrowRight
+            className="inline-block size-3 align-text-bottom"
+            strokeWidth={1.75}
+            aria-hidden="true"
+          />{" "}
+          Parquet data lake{" "}
+          <ArrowRight
+            className="inline-block size-3 align-text-bottom"
+            strokeWidth={1.75}
+            aria-hidden="true"
+          />{" "}
+          FastAPI{" "}
+          <ArrowRight
+            className="inline-block size-3 align-text-bottom"
+            strokeWidth={1.75}
+            aria-hidden="true"
+          />{" "}
+          TanStack Query{" "}
+          <ArrowRight
+            className="inline-block size-3 align-text-bottom"
+            strokeWidth={1.75}
+            aria-hidden="true"
+          />{" "}
+          Zustand{" "}
+          <ArrowRight
+            className="inline-block size-3 align-text-bottom"
+            strokeWidth={1.75}
+            aria-hidden="true"
+          />{" "}
+          Canvas renderer.
         </p>
 
         <Diagram
           src="/charts-context.svg"
           alt="C4 System Context diagram: a trader uses Cloudflare Edge to reach mFinancialCharts, which downloads trade data from Binance and Bybit APIs"
           caption="Figure 1. System context (C4 level 1): the trader, the app, and the exchange APIs."
-          width={832}
-          height={842}
+          width={880}
+          height={420}
         />
 
         <p>
@@ -132,7 +182,7 @@ function FootprintChartsPage() {
           alt="Data pipeline diagram showing two phases: Phase A offline ETL from exchange APIs through CLI and Polars into a Parquet data lake, and Phase B online serving from the data lake through FastAPI and Polars to the browser Canvas renderer"
           caption="Figure 2. Data pipeline: offline ETL writes the data lake; online serving reads from it. The two phases never overlap."
           width={880}
-          height={1031}
+          height={500}
         />
 
         <p>
@@ -176,17 +226,18 @@ function FootprintChartsPage() {
           src="/charts-container.svg"
           alt="C4 Container diagram: the Hetzner VPS runs a single Docker container with FastAPI serving both the API and the React SPA static files, with a Parquet data lake bind-mounted from the host"
           caption="Figure 3. Container view (C4 level 2): one Docker container, one port, one data lake bind-mount."
-          width={932}
-          height={1036}
+          width={880}
+          height={480}
         />
 
         <p>
           The entire app ships as a single Docker container. A multi-stage build compiles the React
           SPA with Vite, then copies the built static assets into a Python image alongside the
-          FastAPI backend. Uvicorn serves both the API and the static files from port 8006. The
-          Parquet data lake and logs are bind-mounted from the host, so the container is stateless
-          and rebuildable. On the same VPS as the other services, <code>cloudflared</code> routes
-          traffic to <code>127.0.0.1:8006</code> &mdash; the same pattern every other service uses.
+          FastAPI backend. Uvicorn serves both the API and the static files on <code>:8006</code>.
+          The Parquet data lake and logs are bind-mounted from the host, so the container is
+          stateless and rebuildable. On the same VPS as the other services, <code>cloudflared</code>{" "}
+          routes traffic to <code>127.0.0.1:8006</code> &mdash; the same pattern every other service
+          uses.
         </p>
 
         <h2>The API</h2>
@@ -205,8 +256,8 @@ function FootprintChartsPage() {
           src="/charts-backend.svg"
           alt="C4 Level 3 Backend Component diagram: the FastAPI backend is organized in six layers from entry points through API routers, services, utilities, infrastructure, down to data stores"
           caption="Figure 4. Backend components (C4 level 3): six layers, each depending only on the one below."
-          width={954}
-          height={2597}
+          width={880}
+          height={660}
         />
 
         <p>
@@ -429,9 +480,18 @@ function FootprintChartsPage() {
 
         <p>
           The public live demo instance is at{" "}
-          <a href="https://charts.m4marvin.com" target="_blank" rel="noopener noreferrer">
-            charts.m4marvin.com
-            <span aria-hidden="true"> ↗</span>
+          <a
+            href="https://charts.m4marvin.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-action-link"
+          >
+            <span className="link-label">charts.m4marvin.com</span>
+            <ArrowUpRight
+              className="ext-hint inline-block size-3.5 align-text-bottom"
+              strokeWidth={1.75}
+              aria-hidden="true"
+            />
           </a>
           .
         </p>

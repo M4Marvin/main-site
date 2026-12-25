@@ -18,8 +18,8 @@ import { cn } from "@/lib/utils"
  * and resumes it. `controls` is not used so it still reads as an animated
  * image, not a player.
  */
-export const SIRIUS_DEMO_VIDEO = "https://files.m4marvin.com/media/sirius-demo-vertical.mp4"
-export const SIRIUS_DEMO_POSTER = "/sirius-poster.webp"
+export const SIRIUS_DEMO_VIDEO = "/sirius-demo.mp4"
+export const SIRIUS_DEMO_POSTER = "/sirius-card.webp"
 
 export function DemoVideo({ title, className }: { title: string; className?: string }) {
   const ref = useRef<HTMLVideoElement>(null)
@@ -70,8 +70,6 @@ export function DemoVideo({ title, className }: { title: string; className?: str
       poster={SIRIUS_DEMO_POSTER}
       title={title}
       aria-label={`${title} — play or pause`}
-      width={1080}
-      height={1920}
       muted
       loop
       playsInline
@@ -86,7 +84,7 @@ export function DemoVideo({ title, className }: { title: string; className?: str
         }
       }}
       className={cn(
-        "mx-auto block h-auto max-h-[36rem] w-auto max-w-full cursor-pointer border border-border bg-background",
+        "block aspect-video w-full cursor-pointer rounded-sm border border-border bg-background",
         className,
       )}
     />
