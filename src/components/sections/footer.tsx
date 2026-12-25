@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router"
 import { ArrowUpRight } from "lucide-react"
-import { profile } from "@/lib/portfolio-data"
+import { profile, shippedSystems } from "@/lib/portfolio-data"
 
 const workLinks = [
   { to: "/work/morphotech", label: "Morphotech Data" },
@@ -14,8 +14,8 @@ export function Footer() {
     <footer className="mt-16 border-t border-border pt-10 pb-14">
       <div className="grid grid-cols-1 gap-8 sm:grid-cols-12">
         <div className="sm:col-span-6">
-          <p className="text-[0.95rem] text-foreground">Marvin V Prakash</p>
-          <p className="mt-1 font-mono text-xs text-muted-foreground">Senior Software Engineer</p>
+          <p className="text-[0.95rem] text-foreground">{profile.name}</p>
+          <p className="mt-1 font-mono text-xs text-muted-foreground">{profile.title}</p>
           <p className="mt-4">
             <a href={`mailto:${profile.email}`} className="text-link text-[0.98rem]">
               {profile.email}
@@ -118,55 +118,34 @@ export function Footer() {
                   Self-hosted cloud
                 </Link>
               </li>
-              <li>
-                <a
-                  href="https://omamic.m4marvin.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-action-link"
-                >
-                  <span className="link-label">omamic</span>
-                  <ArrowUpRight
-                    className="ext-hint size-3 shrink-0 opacity-75"
-                    strokeWidth={1.75}
-                    aria-hidden="true"
-                  />
-                </a>
-              </li>
-              <li>
-                <a
-                  href="https://swapdock.m4marvin.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-action-link"
-                >
-                  <span className="link-label">swapdock</span>
-                  <ArrowUpRight
-                    className="ext-hint size-3 shrink-0 opacity-75"
-                    strokeWidth={1.75}
-                    aria-hidden="true"
-                  />
-                </a>
-              </li>
+              {shippedSystems
+                .filter((system) => system.url)
+                .map((system) => (
+                  <li key={system.slug}>
+                    <a
+                      href={system.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-action-link"
+                    >
+                      <span className="link-label">{system.name}</span>
+                      <ArrowUpRight
+                        className="ext-hint size-3 shrink-0 opacity-75"
+                        strokeWidth={1.75}
+                        aria-hidden="true"
+                      />
+                    </a>
+                  </li>
+                ))}
             </ul>
           </nav>
         </div>
       </div>
       <div className="mt-10 flex flex-wrap items-center justify-between gap-2 border-t border-border/60 pt-6 font-mono text-xs text-muted-foreground">
-        <span>© 2026 Marvin V Prakash</span>
-        <a
-          href="https://swapdock.m4marvin.com"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="inline-action-link"
-        >
-          <span className="link-label">Deployed via swapdock</span>
-          <ArrowUpRight
-            className="ext-hint size-3 shrink-0 opacity-75"
-            strokeWidth={1.75}
-            aria-hidden="true"
-          />
-        </a>
+        <span>
+          © {new Date().getFullYear()} {profile.name}
+        </span>
+        <span>Deployed via swapdock</span>
       </div>
     </footer>
   )

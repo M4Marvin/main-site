@@ -2,48 +2,12 @@ import { createFileRoute, Link } from "@tanstack/react-router"
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react"
 import { Image } from "@unpic/react"
 import { Typeset } from "@/components/ui/typeset"
+import { Diagram } from "@/components/ui/diagram"
 import { ChartsVisual } from "@/components/sections/charts-visual"
 
 export const Route = createFileRoute("/work/charts")({
   component: FootprintChartsPage,
 })
-
-function Diagram({
-  src,
-  alt,
-  caption,
-  width,
-  height,
-}: {
-  src: string
-  alt: string
-  caption: string
-  width: number
-  height: number
-}) {
-  return (
-    <figure className="my-8">
-      <div
-        className="rounded-sm border border-border bg-background p-2 sm:p-4 overflow-x-auto"
-        tabIndex={0}
-        role="region"
-        aria-label={alt}
-      >
-        <Image
-          src={src}
-          alt={alt}
-          width={width}
-          height={height}
-          layout="constrained"
-          className="min-w-[44rem] sm:min-w-0"
-        />
-      </div>
-      <figcaption className="mt-2 text-center font-mono text-xs text-muted-foreground">
-        {caption}
-      </figcaption>
-    </figure>
-  )
-}
 
 function FootprintChartsPage() {
   return (
@@ -69,11 +33,12 @@ function FootprintChartsPage() {
         <p>
           Built solo for ~5 internal traders. The archive covers ~1,100 spot and ~900 futures
           instruments on Binance (plus Bybit trades), built by a daily automated ETL from
-          Binance&apos;s public S3 bucket with SHA checksum verification into ~4 TB of
-          LZ4-compressed Parquet at level 4. Bitcoin averages 2M trades/day with 30M-trade peak days
-          and single downloaded files holding ~10M trades. The charting engine renders per-trade
-          footprints at p99 60 fps on Firefox and Chrome with thousands of objects on screen; the
-          frame-time budget is 16.7 ms. The public live demo instance is at{" "}
+          Binance&apos;s public S3 archives and live REST endpoints where applicable, with SHA
+          checksum verification into ~4 TB of LZ4-compressed Parquet at level 4. Bitcoin averages 2M
+          trades/day with 30M-trade peak days and single downloaded files holding ~10M trades. The
+          charting engine renders per-trade footprints at p99 60 fps on Firefox and Chrome with
+          thousands of objects on screen; the frame-time budget is 16.7 ms. The public live demo
+          instance is at{" "}
           <a
             href="https://charts.m4marvin.com"
             target="_blank"
@@ -180,10 +145,10 @@ function FootprintChartsPage() {
         <p>
           The system boundary is deliberately narrow. A trader hits the app through
           Cloudflare&rsquo;s edge, which terminates TLS and forwards to the VPS over a post-quantum
-          tunnel. The only outbound connections are to Binance and Bybit&rsquo;s public REST APIs,
-          and those only fire during offline ETL runs &mdash; never at request time. The app has no
-          database, no message queue, no external cache. The Parquet data lake is the entire
-          persistence layer.
+          tunnel. The only outbound connections are to Binance&rsquo;s public S3 archive and
+          Binance/Bybit public REST endpoints, and those only fire during offline ETL runs &mdash;
+          never at request time. The app has no database, no message queue, no external cache. The
+          Parquet data lake is the entire persistence layer.
         </p>
 
         <Diagram
@@ -196,12 +161,13 @@ function FootprintChartsPage() {
 
         <p>
           The pipeline has two phases that never overlap. Phase A is offline: a Typer CLI pulls
-          trade-level CSV archives from the exchange APIs, converts them to LZ4-compressed Parquet
-          with Polars, writes them to the hierarchical data lake, and builds a file index. Phase B
-          is online: the FastAPI server looks up files by date range, reads the relevant Parquet
-          files with Polars, aggregates 5-second OHLCV to whatever interval the client requested,
-          and returns JSON. The browser then renders everything on Canvas 2D. The data lake is the
-          only shared state between the two phases.
+          trade-level CSV archives from Binance&rsquo;s public S3 archive and exchange REST
+          endpoints, converts them to LZ4-compressed Parquet with Polars, writes them to the
+          hierarchical data lake, and builds a file index. Phase B is online: the FastAPI server
+          looks up files by date range, reads the relevant Parquet files with Polars, aggregates
+          5-second OHLCV to whatever interval the client requested, and returns JSON. The browser
+          then renders everything on Canvas 2D. The data lake is the only shared state between the
+          two phases.
         </p>
 
         <h2>The Data Platform</h2>
@@ -209,7 +175,7 @@ function FootprintChartsPage() {
         <p>
           The data lake is Apache Parquet with LZ4 compression, organized hierarchically:{" "}
           <code>{`data/{exchange}/{market}/{symbol}/{YYYY}/{MM}/{DD}/`}</code> with one Parquet file
-          per instrument-day for trades and one for 5-second OHLCV. Columnar storage means we only
+          per instrument-day for trades and one for 5-second OHLCV. Columnar storage means I only
           read the columns the renderer actually needs; LZ4 keeps decompression cheap on time-series
           data.
         </p>
@@ -282,20 +248,21 @@ function FootprintChartsPage() {
           one below it, which kept the 65-file codebase navigable.
         </p>
 
-        <Image
-          src="https://files.m4marvin.com/media/charts_app/2.png"
-          alt="Classic footprint chart with Bollinger Bands and imbalance zones"
-          width={1600}
-          height={950}
-          layout="constrained"
-          fallback="wsrv"
-        />
-
-        <p>
-          The view above is the basic footprint output: candles with per-level buy/sell bricks,
-          horizontal Bollinger Bands, and imbalance zones marked as colored rectangles between
-          bricks where one side dominates the other.
-        </p>
+        <figure className="my-8">
+          <Image
+            src="https://files.m4marvin.com/media/charts_app/2.png"
+            alt="Classic footprint chart with Bollinger Bands and imbalance zones"
+            width={1600}
+            height={950}
+            layout="constrained"
+            fallback="wsrv"
+          />
+          <figcaption className="mt-2 text-center font-mono text-xs text-muted-foreground">
+            Basic footprint output: candles with per-level buy/sell bricks, horizontal Bollinger
+            Bands, and imbalance zones marked as colored rectangles between bricks where one side
+            dominates the other.
+          </figcaption>
+        </figure>
 
         <h2>The Canvas Rendering Engine</h2>
 
@@ -318,7 +285,7 @@ function FootprintChartsPage() {
         </p>
 
         <p>
-          Other techniques: viewport clipping so we never draw off-screen bricks, batched draw calls
+          Other techniques: viewport clipping so I never draw off-screen bricks, batched draw calls
           to minimize state changes, D3 scales used only for coordinate math (never for rendering),
           and explicit high-DPI handling. D3 is loaded only for the scale functions; the entire
           visual layer is custom.
@@ -399,20 +366,21 @@ function FootprintChartsPage() {
           giving you horizontal levels that survive across candles instead of resetting every bar.
         </p>
 
-        <Image
-          src="https://files.m4marvin.com/media/charts_app/3.png"
-          alt="Detailed footprint chart showing numeric buy/sell volumes per price level"
-          width={1600}
-          height={950}
-          layout="constrained"
-          fallback="wsrv"
-        />
-
-        <p>
-          The view above is the detailed read: numeric buy/sell volumes at every price level, POC
-          markers, imbalance zones in orange/red/blue, and a ROC oscillator below. Every number on
-          screen is computed client-side from the bid/ask arrays returned by the API.
-        </p>
+        <figure className="my-8">
+          <Image
+            src="https://files.m4marvin.com/media/charts_app/3.png"
+            alt="Detailed footprint chart showing numeric buy/sell volumes per price level"
+            width={1600}
+            height={950}
+            layout="constrained"
+            fallback="wsrv"
+          />
+          <figcaption className="mt-2 text-center font-mono text-xs text-muted-foreground">
+            Detailed read: numeric buy/sell volumes at every price level, POC markers, imbalance
+            zones in orange/red/blue, and a ROC oscillator below. Every number on screen is computed
+            client-side from the bid/ask arrays returned by the API.
+          </figcaption>
+        </figure>
 
         <h2>State and Data Fetching</h2>
 
@@ -448,19 +416,20 @@ function FootprintChartsPage() {
           through Zustand.
         </p>
 
-        <Image
-          src="https://files.m4marvin.com/media/charts_app/4.png"
-          alt="Footprint Chart Settings panel"
-          width={1600}
-          height={950}
-          layout="constrained"
-          fallback="wsrv"
-        />
-
-        <p>
-          The settings panel above is the live config surface. Every flag in the type is reachable
-          from the UI; nothing is hard-coded.
-        </p>
+        <figure className="my-8">
+          <Image
+            src="https://files.m4marvin.com/media/charts_app/4.png"
+            alt="Footprint Chart Settings panel"
+            width={1600}
+            height={950}
+            layout="constrained"
+            fallback="wsrv"
+          />
+          <figcaption className="mt-2 text-center font-mono text-xs text-muted-foreground">
+            The settings panel is the live config surface. Every flag in the type is reachable from
+            the UI; nothing is hard-coded.
+          </figcaption>
+        </figure>
 
         <h2>What I Learned</h2>
 
@@ -484,26 +453,6 @@ function FootprintChartsPage() {
             is why both are exposed.
           </li>
         </ul>
-
-        <hr />
-
-        <p>
-          The public live demo instance is at{" "}
-          <a
-            href="https://charts.m4marvin.com"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-action-link"
-          >
-            <span className="link-label">charts.m4marvin.com</span>
-            <ArrowUpRight
-              className="ext-hint inline-block size-3.5 align-text-bottom"
-              strokeWidth={1.75}
-              aria-hidden="true"
-            />
-          </a>
-          .
-        </p>
       </Typeset>
     </main>
   )

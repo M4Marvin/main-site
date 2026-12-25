@@ -52,7 +52,9 @@ function SiriusPage() {
           </div>
           <div className="px-4 py-3">
             <div className="font-mono text-lg text-foreground">4 months</div>
-            <div className="mt-1 font-mono text-xs text-muted-foreground">zero downtime</div>
+            <div className="mt-1 font-mono text-xs text-muted-foreground">
+              zero downtime (of 10 mo)
+            </div>
           </div>
         </div>
 
@@ -91,9 +93,9 @@ function SiriusPage() {
           validated) to the execution engine submitting the order to the broker API. End-to-end
           latency is 200 ms across production; p50 and p95 are lower. It is not exchange round-trip,
           and it is not fill confirmation. 5,000+ trades a day average; 106,185+ signals processed
-          across the platform. That is roughly 480 signals a weekday; the 5,000+ daily trades are
-          the fan-out across 50 Windows MT5 hosts. A signal is not an order and not a fill. Holding
-          periods run from a few hours up to five days, Monday through Friday.
+          across the platform. That is roughly 480 signals a weekday; each signal fans out across
+          the 50 Windows MT5 hosts, producing the 5,000+ daily trades. A signal is not an order and
+          not a fill. Holding periods run from a few hours up to five days, Monday through Friday.
         </p>
 
         <h2>Core trading engine</h2>
@@ -134,7 +136,9 @@ function SiriusPage() {
             running its own algorithm version on its own account.
           </li>
           <li>5 brokers, ~20–25 assets across metals, crypto, energy, forex.</li>
-          <li>Zero downtime over four months.</li>
+          <li>
+            Zero downtime over a four-month window within the 10-month tenure (Apr 2025 – Feb 2026).
+          </li>
         </ul>
 
         <p>

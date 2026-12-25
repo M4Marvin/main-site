@@ -7,7 +7,7 @@
   },
   "/blog": {
     "title": "Writing",
-    "description": "Engineering notes on recovery, hardware, and the systems on this site.",
+    "description": "Engineering notes on Linux recovery, hardware bring-up, and the systems on this site.",
     "path": "/blog",
     "type": "website"
   },
@@ -30,14 +30,14 @@
     "type": "article"
   },
   "/work/charts": {
-    "title": "mFinancialCharts — Browser Orderflow Engine",
+    "title": "Building Footprint Charts on HTML5 Canvas",
     "description": "Solo-built HTML5 Canvas footprint engine at p99 60 fps on Firefox and Chrome over ~4 TB of LZ4-compressed Parquet (~1,100 spot + ~900 futures Binance instruments, 2M average BTC trades/day) for ~5 internal traders.",
     "path": "/work/charts",
     "type": "article"
   },
   "/self-hosted-cloud": {
     "title": "Self-hosted cloud",
-    "description": "Eight services on one Hetzner VPS and a home compute box behind Cloudflare Tunnel and Tailscale, with zero exposed application ports, deployed via swapdock.",
+    "description": "Eleven services on one Hetzner VPS and a home compute box behind Cloudflare Tunnel and Tailscale, with zero exposed application ports, deployed via swapdock.",
     "path": "/self-hosted-cloud",
     "type": "article"
   },

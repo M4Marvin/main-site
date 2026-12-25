@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react"
+import { SegmentedControl } from "@/components/ui/segmented-control"
 
 const CAPTURES = [
   {
@@ -27,6 +28,11 @@ const CAPTURES = [
 type Mode = "recording" | "captures"
 type CaptureId = (typeof CAPTURES)[number]["id"]
 
+const MODE_OPTIONS = [
+  { id: "recording", label: "Recording" },
+  { id: "captures", label: "Captures" },
+] as const
+
 export function ChartsVisual() {
   const [mode, setMode] = useState<Mode>("recording")
   const [capture, setCapture] = useState<CaptureId>("overview")
@@ -36,39 +42,47 @@ export function ChartsVisual() {
   useEffect(() => {
     const video = videoRef.current
     if (!video) return
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return
-    void video.play().catch(() => {})
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)")
+    let visible = false
+
+    const sync = () => {
+      if (motionQuery.matches || !visible) {
+        video.pause()
+        return
+      }
+      void video.play().catch(() => {})
+    }
+
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        visible = entry.isIntersecting
+        sync()
+      },
+      { threshold: 0.25 },
+    )
+    observer.observe(video)
+    motionQuery.addEventListener("change", sync)
+
+    return () => {
+      observer.disconnect()
+      motionQuery.removeEventListener("change", sync)
+      video.pause()
+    }
   }, [mode])
 
   return (
-    <div className="surface-card rounded-md p-3.5 sm:p-4">
+    <div className="surface-card rounded-sm p-3.5 sm:p-4">
       <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
         <span className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.08em] text-foreground uppercase">
           <span className="size-1.5 shrink-0 rounded-full bg-signal" aria-hidden="true" />
           {mode === "recording" ? "60 FPS RECORDING" : "FOOTPRINT CAPTURES"}
         </span>
-        <div className="flex items-center gap-1 rounded-sm border border-border bg-background p-0.5">
-          <button
-            type="button"
-            aria-pressed={mode === "recording"}
-            onClick={() => setMode("recording")}
-            className={`segment-btn rounded-sm px-2.5 py-1 font-mono text-[11px] tracking-[0.02em] ${
-              mode === "recording" ? "bg-surface-elevated text-foreground" : "text-muted-foreground"
-            }`}
-          >
-            Recording
-          </button>
-          <button
-            type="button"
-            aria-pressed={mode === "captures"}
-            onClick={() => setMode("captures")}
-            className={`segment-btn rounded-sm px-2.5 py-1 font-mono text-[11px] tracking-[0.02em] ${
-              mode === "captures" ? "bg-surface-elevated text-foreground" : "text-muted-foreground"
-            }`}
-          >
-            Captures
-          </button>
-        </div>
+        <SegmentedControl
+          label="Chart view"
+          options={MODE_OPTIONS}
+          value={mode}
+          onChange={setMode}
+        />
       </div>
 
       {mode === "recording" ? (
@@ -82,7 +96,7 @@ export function ChartsVisual() {
               loop
               playsInline
               controls
-              preload="metadata"
+              preload="none"
               className="h-full w-full object-cover"
               aria-label="Real Chromium recording of the mFinancialCharts footprint engine at 60 fps"
             />
@@ -108,23 +122,12 @@ export function ChartsVisual() {
             <span className="font-mono text-[10px] tabular-nums text-muted-foreground">
               {active.caption}
             </span>
-            <div className="flex items-center gap-1 rounded-sm border border-border bg-background p-0.5">
-              {CAPTURES.map((item) => (
-                <button
-                  key={item.id}
-                  type="button"
-                  aria-pressed={capture === item.id}
-                  onClick={() => setCapture(item.id)}
-                  className={`segment-btn rounded-sm px-2 py-1 font-mono text-[10px] tracking-[0.02em] ${
-                    capture === item.id
-                      ? "bg-surface-elevated text-foreground"
-                      : "text-muted-foreground"
-                  }`}
-                >
-                  {item.label}
-                </button>
-              ))}
-            </div>
+            <SegmentedControl
+              label="Chart capture"
+              options={CAPTURES}
+              value={capture}
+              onChange={setCapture}
+            />
           </div>
         </>
       )}

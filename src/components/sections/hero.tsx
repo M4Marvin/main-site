@@ -1,3 +1,4 @@
+import { Link } from "@tanstack/react-router"
 import { ArrowUpRight } from "lucide-react"
 import { profile } from "@/lib/portfolio-data"
 import { Reveal } from "@/components/ui/reveal"
@@ -6,7 +7,7 @@ const indexRows = [
   { label: "ROLE", value: "Morphotech Data · Senior SWE" },
   { label: "DEPLOY", value: "swapdock · blue/green · Hetzner VPS" },
   { label: "STACK", value: "Rust · TypeScript · Python · SQL" },
-  { label: "EXPERIENCE", value: "3+ yrs · Audio · Trading · Data · AI" },
+  { label: "EXPERIENCE", value: profile.experience },
 ]
 
 export function Hero() {
@@ -32,6 +33,19 @@ export function Hero() {
                 className="btn-primary rounded-sm px-3.5 py-2 font-medium"
               >
                 Resume
+                <ArrowUpRight
+                  className="ext-hint size-3.5 shrink-0"
+                  strokeWidth={1.75}
+                  aria-hidden="true"
+                />
+              </a>
+              <a
+                href={profile.resumeIndiaUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-action-link font-mono text-[13px]"
+              >
+                <span className="link-label">Resume (India)</span>
                 <ArrowUpRight
                   className="ext-hint size-3.5 shrink-0"
                   strokeWidth={1.75}
@@ -86,7 +100,6 @@ export function Hero() {
                 <span className="signal-dot" aria-hidden="true" />
                 System Index
               </span>
-              <span className="tabular-nums text-[11px] text-muted-foreground">DEC 2026</span>
             </div>
             <dl className="divide-y divide-border/60">
               {indexRows.map((row) => (
@@ -106,21 +119,21 @@ export function Hero() {
             <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-border/60 pt-3 text-[11px]">
               <span className="text-muted-foreground">Jump to</span>
               <span className="flex flex-wrap items-center gap-x-3 gap-y-1">
-                <a href="/#systems" className="text-link">
+                <Link to="/" hash="systems" className="text-link">
                   01 Systems
-                </a>
+                </Link>
                 <span aria-hidden="true" className="text-muted-foreground">
                   ·
                 </span>
-                <a href="/#work" className="text-link">
+                <Link to="/" hash="work" className="text-link">
                   02 Work
-                </a>
+                </Link>
                 <span aria-hidden="true" className="text-muted-foreground">
                   ·
                 </span>
-                <a href="/#about" className="text-link">
+                <Link to="/" hash="about" className="text-link">
                   03 Background
-                </a>
+                </Link>
               </span>
             </div>
           </div>

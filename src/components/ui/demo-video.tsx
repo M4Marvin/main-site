@@ -1,14 +1,13 @@
-import { useEffect, useRef } from "react"
+import { useEffect, useRef, useState } from "react"
+import { Pause, Play } from "lucide-react"
 import { cn } from "@/lib/utils"
 
 /**
  * The Sirius demo video, as `m4marvin.com/work/sirius` shows it.
  *
- * The source is a 1080x1920 (9:16) walkthrough. The home card uses a 16:9
- * still (`/sirius-card.webp`) instead of playing this portrait file in a wide
- * card, so the page never reserves a 16:9 box and then jumps to a two-screen
- * tall video. Here it is capped and centred, with a poster and a keyboard
- * play/pause control.
+ * The source is a 1280x720 (16:9) walkthrough, so it fits the page's 16:9
+ * video frame without letterboxing or a layout jump. It starts on scroll with
+ * a poster and a keyboard play/pause control.
  *
  * Muted is not a preference: Chrome, Firefox and Safari all refuse to start a
  * video with sound. The score still exists in the file for a real player.
@@ -23,6 +22,7 @@ export const SIRIUS_DEMO_POSTER = "/sirius-card.webp"
 
 export function DemoVideo({ title, className }: { title: string; className?: string }) {
   const ref = useRef<HTMLVideoElement>(null)
+  const [playing, setPlaying] = useState(false)
 
   useEffect(() => {
     const el = ref.current
@@ -64,29 +64,48 @@ export function DemoVideo({ title, className }: { title: string; className?: str
   }
 
   return (
-    <video
-      ref={ref}
-      src={SIRIUS_DEMO_VIDEO}
-      poster={SIRIUS_DEMO_POSTER}
-      title={title}
-      aria-label={`${title} — play or pause`}
-      muted
-      loop
-      playsInline
-      preload="none"
-      tabIndex={0}
-      role="button"
-      onClick={toggle}
-      onKeyDown={(event) => {
-        if (event.key === " " || event.key === "Enter") {
-          event.preventDefault()
-          toggle()
-        }
-      }}
-      className={cn(
-        "block aspect-video w-full cursor-pointer rounded-sm border border-border bg-background",
-        className,
-      )}
-    />
+    <div className="group relative">
+      <video
+        ref={ref}
+        src={SIRIUS_DEMO_VIDEO}
+        poster={SIRIUS_DEMO_POSTER}
+        title={title}
+        aria-label={playing ? `${title} — pause` : `${title} — play`}
+        aria-pressed={playing}
+        muted
+        loop
+        playsInline
+        preload="none"
+        tabIndex={0}
+        role="button"
+        onClick={toggle}
+        onPlay={() => setPlaying(true)}
+        onPause={() => setPlaying(false)}
+        onKeyDown={(event) => {
+          if (event.key === " " || event.key === "Enter") {
+            event.preventDefault()
+            toggle()
+          }
+        }}
+        className={cn(
+          "block aspect-video w-full cursor-pointer rounded-sm border border-border bg-background",
+          className,
+        )}
+      />
+      <span
+        aria-hidden="true"
+        className={cn(
+          "pointer-events-none absolute bottom-2 left-2 inline-flex items-center gap-1 rounded-sm border border-border bg-background/80 px-1.5 py-0.5 font-mono text-[11px] text-foreground transition-opacity duration-150 ease-out",
+          playing ? "opacity-0 group-hover:opacity-100" : "opacity-100",
+        )}
+      >
+        {playing ? (
+          <Pause className="size-3 shrink-0" strokeWidth={1.75} />
+        ) : (
+          <Play className="size-3 shrink-0" strokeWidth={1.75} />
+        )}
+        {playing ? "Pause" : "Play"}
+      </span>
+    </div>
   )
 }

@@ -19,9 +19,9 @@ function CompactFlow({ steps }: { steps: FlowStep[] }) {
         >
           <p className="flex items-center font-mono text-[10px] tabular-nums text-muted-foreground">
             {step.index}
-            {i < steps.length - 1 && (
+            {i % 2 === 0 && i < steps.length - 1 && (
               <ArrowRight
-                className="ml-1 size-3 text-foreground"
+                className="ml-1 hidden size-3 text-foreground sm:block"
                 strokeWidth={2}
                 aria-hidden="true"
               />
@@ -105,7 +105,7 @@ export function RebuildFlow({ compact = false }: { compact?: boolean }) {
               strokeWidth={1.75}
               aria-hidden="true"
             />{" "}
-            2–4 days · up to 87% faster
+            2–4 days · 80–90% faster
           </p>
         </div>
       </div>

@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router"
-import { ArrowLeft } from "lucide-react"
+import { ArrowLeft, ArrowUpRight } from "lucide-react"
 import { Typeset } from "@/components/ui/typeset"
 
 export const Route = createFileRoute("/work/acbr")({
@@ -69,6 +69,24 @@ function AcbrPage() {
             then shipped it as a static export behind Apache.
           </li>
         </ul>
+
+        <p>
+          Live at{" "}
+          <a
+            href="https://bic.acbr.du.ac.in/ankalan.html"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-action-link"
+          >
+            <span className="link-label">bic.acbr.du.ac.in/ankalan.html</span>
+            <ArrowUpRight
+              className="ext-hint inline-block size-3.5 align-text-bottom"
+              strokeWidth={1.75}
+              aria-hidden="true"
+            />
+          </a>
+          .
+        </p>
       </Typeset>
     </main>
   )

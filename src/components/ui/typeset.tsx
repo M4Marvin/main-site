@@ -10,7 +10,7 @@ export function Typeset({
   return (
     <div
       className={cn(
-        "prose max-w-none prose-zinc dark:prose-invert",
+        "prose max-w-none prose-invert",
         "prose-headings:scroll-mt-6 prose-headings:font-medium prose-headings:tracking-[-0.02em] prose-headings:text-foreground",
         "prose-h1:text-[1.75rem] prose-h1:leading-[1.18] prose-h1:tracking-[-0.03em] sm:prose-h1:text-[2.35rem]",
         "prose-h2:mt-12 prose-h2:border-t prose-h2:border-border prose-h2:pt-8 prose-h2:text-lg sm:prose-h2:text-xl",

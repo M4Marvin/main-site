@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router"
-import { ArrowLeft } from "lucide-react"
+import { ArrowLeft, ArrowUpRight } from "lucide-react"
 import { Typeset } from "@/components/ui/typeset"
 import { RebuildFlow } from "@/components/sections/signal-flow"
 
@@ -75,13 +75,13 @@ function MorphotechPage() {
 
         <p>
           Accelerated senior management review cycles from{" "}
-          <strong>~3 weeks to 2–4 days (up to 87% faster)</strong>, significantly reduced IT ticket
-          volumes, streamlined security operations, and delivered projected{" "}
-          <strong>up to 80%</strong> improvement in AI asset management and efficiency. Built
-          distributed AI, RAG, and MLOps workflows across <strong>PostgreSQL / pgvector</strong>,{" "}
-          <strong>Meilisearch</strong>, <strong>MongoDB</strong>, <strong>LangChain</strong>, and{" "}
-          <strong>OpenTelemetry</strong> on <strong>Docker</strong> and <strong>AWS</strong>, plus
-          client-facing AI web applications and a distributed AI asset platform shipped with{" "}
+          <strong>~3 weeks to 2–4 days (80–90% faster)</strong>, significantly reduced IT ticket
+          volumes, and streamlined security operations. Built the platform behind those outcomes
+          with distributed AI, RAG, and MLOps workflows across{" "}
+          <strong>PostgreSQL / pgvector</strong>, <strong>Meilisearch</strong>,{" "}
+          <strong>MongoDB</strong>, <strong>LangChain</strong>, and <strong>OpenTelemetry</strong>{" "}
+          on <strong>Docker</strong> and <strong>AWS</strong>, plus client-facing AI web
+          applications and a distributed AI asset platform shipped with{" "}
           <strong>TanStack Start</strong>, <strong>AI SDK</strong>, <strong>Bun</strong>,{" "}
           <strong>Angular</strong>, and <strong>MCP servers</strong>.
         </p>
@@ -91,6 +91,24 @@ function MorphotechPage() {
         <p>
           End-to-end design, development, deployment (client infrastructure or AWS), OpenTelemetry
           observability, and team delivery across both engagements.
+        </p>
+
+        <p>
+          I also built the public company site at{" "}
+          <a
+            href="https://morphotechdata.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-action-link"
+          >
+            <span className="link-label">morphotechdata.com</span>
+            <ArrowUpRight
+              className="ext-hint inline-block size-3.5 align-text-bottom"
+              strokeWidth={1.75}
+              aria-hidden="true"
+            />
+          </a>
+          .
         </p>
 
         <p>

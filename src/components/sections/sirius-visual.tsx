@@ -1,5 +1,6 @@
 import { ArrowRight } from "lucide-react"
 import { useState } from "react"
+import { SegmentedControl } from "@/components/ui/segmented-control"
 
 const BROKERS = [
   { id: "BRK-01", assets: "Metals (Gold, Silver)" },
@@ -26,6 +27,12 @@ const PIPELINE_STAGES = [
   },
 ] as const
 
+const VIEW_OPTIONS = [
+  { id: "cluster", label: "3D Cluster" },
+  { id: "matrix", label: "50-Host Matrix" },
+  { id: "pipeline", label: "Signal Pipeline" },
+] as const
+
 const ARCH_DETAIL =
   "custom mt5-client OOP wrapper · dynamic sizing · circuit breakers · dual local + Postgres log"
 
@@ -41,38 +48,12 @@ export function SiriusVisual() {
           <span className="signal-dot" aria-hidden="true" />
           Sirius Execution Topology
         </span>
-        <div className="flex items-center gap-1 rounded-sm border border-border bg-background p-0.5">
-          <button
-            type="button"
-            aria-pressed={view === "cluster"}
-            onClick={() => setView("cluster")}
-            className={`segment-btn rounded-sm px-2.5 py-1 font-mono text-[11px] tracking-[0.02em] ${
-              view === "cluster" ? "bg-surface-elevated text-foreground" : "text-muted-foreground"
-            }`}
-          >
-            3D Cluster
-          </button>
-          <button
-            type="button"
-            aria-pressed={view === "matrix"}
-            onClick={() => setView("matrix")}
-            className={`segment-btn rounded-sm px-2.5 py-1 font-mono text-[11px] tracking-[0.02em] ${
-              view === "matrix" ? "bg-surface-elevated text-foreground" : "text-muted-foreground"
-            }`}
-          >
-            50-Host Matrix
-          </button>
-          <button
-            type="button"
-            aria-pressed={view === "pipeline"}
-            onClick={() => setView("pipeline")}
-            className={`segment-btn rounded-sm px-2.5 py-1 font-mono text-[11px] tracking-[0.02em] ${
-              view === "pipeline" ? "bg-surface-elevated text-foreground" : "text-muted-foreground"
-            }`}
-          >
-            Signal Pipeline
-          </button>
-        </div>
+        <SegmentedControl
+          label="Sirius view"
+          options={VIEW_OPTIONS}
+          value={view}
+          onChange={setView}
+        />
       </div>
 
       {view === "cluster" ? (
@@ -125,7 +106,7 @@ export function SiriusVisual() {
                   </span>
                   <span className="flex shrink-0 items-center gap-1.5 font-mono text-[10px] tabular-nums text-muted-foreground">
                     {isActive && <span className="signal-dot" aria-hidden="true" />}
-                    10 hosts
+                    {HOSTS_PER_BROKER} hosts
                   </span>
                 </button>
               )
@@ -133,7 +114,9 @@ export function SiriusVisual() {
           </div>
 
           <div className="mt-3 rounded-sm border border-border bg-background px-3 py-2.5 font-mono text-[11px] leading-relaxed text-muted-foreground">
-            <p className="text-foreground">{active.id} · 10 AWS Windows MT5 hosts</p>
+            <p className="text-foreground">
+              {active.id} · {HOSTS_PER_BROKER} AWS Windows MT5 hosts
+            </p>
             <p className="mt-1">{active.assets}</p>
             <p className="mt-1">{ARCH_DETAIL}</p>
           </div>

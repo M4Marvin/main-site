@@ -10,20 +10,23 @@ import { ChartsVisual } from "@/components/sections/charts-visual"
 
 type Action = { label: string; to: string }
 
-function caseStudyTarget(project: Project): string {
+function caseStudyTarget(project: Project): string | null {
   if (project.slug === "morphotech-data") return "/work/morphotech"
   if (project.slug === "sirius-trading-platform") return "/work/sirius"
   if (project.slug === "acbr-drug-discovery") return "/work/acbr"
-  return "/work/charts"
+  if (project.slug === "mfinancialcharts") return "/work/charts"
+  return null
 }
 
 function Title({ project }: { project: Project }) {
   const to = caseStudyTarget(project)
-  const className =
-    "text-[1.15rem] font-medium tracking-[-0.02em] text-foreground underline decoration-chart-4 underline-offset-[0.18em] transition-[text-decoration-color] duration-200 ease-out hover:decoration-current sm:text-xl"
-
+  const baseClass = "text-[1.15rem] font-medium tracking-[-0.02em] text-foreground sm:text-xl"
+  if (!to) return <span className={baseClass}>{project.title}</span>
   return (
-    <Link to={to} className={className}>
+    <Link
+      to={to}
+      className={`${baseClass} underline decoration-chart-4 underline-offset-[0.18em] transition-[text-decoration-color] duration-200 ease-out hover:decoration-current`}
+    >
       {project.title}
     </Link>
   )
@@ -53,13 +56,13 @@ function Stats({ stats }: { stats: Stat[] }) {
       }`}
     >
       {stats.map((stat) => (
-        <div key={stat.label} className="flex flex-col">
-          <dd className="font-mono text-base leading-tight tracking-tight whitespace-nowrap text-foreground tabular-nums sm:text-lg">
-            {stat.value}
-          </dd>
+        <div key={stat.label} className="flex flex-col-reverse">
           <dt className="mt-1 font-mono text-[11px] leading-snug text-muted-foreground">
             {stat.label}
           </dt>
+          <dd className="font-mono text-base leading-tight tracking-tight whitespace-nowrap text-foreground tabular-nums sm:text-lg">
+            {stat.value}
+          </dd>
         </div>
       ))}
     </dl>
@@ -80,7 +83,7 @@ function ProjectFigure({ project }: { project: Project }) {
           <RebuildFlow compact />
         </div>
         <Caption>
-          Two-stage schema rebuild and agent delivery across two NDA client engagements.
+          Four-stage schema rebuild and agent delivery across two NDA client engagements.
         </Caption>
       </figure>
     )
@@ -132,6 +135,8 @@ function ProjectFigure({ project }: { project: Project }) {
 }
 
 function ProjectArticle({ project }: { project: Project }) {
+  const caseStudy = caseStudyTarget(project)
+
   return (
     <article className="grid grid-cols-1 gap-7 py-10 sm:py-12 md:grid-cols-12 md:items-start md:gap-10">
       <div className="md:col-span-5">
@@ -162,10 +167,10 @@ function ProjectArticle({ project }: { project: Project }) {
         </ul>
 
         <div className="mt-4 flex flex-wrap items-center gap-5 font-mono text-[13px]">
-          <ActionLink action={{ label: "Case study", to: caseStudyTarget(project) }} />
-          {project.slug === "mfinancialcharts" && (
+          {caseStudy && <ActionLink action={{ label: "Case study", to: caseStudy }} />}
+          {project.link && (
             <a
-              href="https://charts.m4marvin.com"
+              href={project.link}
               target="_blank"
               rel="noopener noreferrer"
               className="inline-action-link inline-flex items-center gap-1 font-mono text-[13px]"

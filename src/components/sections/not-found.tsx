@@ -9,7 +9,10 @@ export function NotFoundPage() {
       <p className="mt-3 max-w-[32em] text-[0.98rem] leading-relaxed text-muted-foreground">
         That URL doesn’t exist. The work, the writing, and a way to email me are still here.
       </p>
-      <nav className="mt-6 flex flex-wrap gap-x-5 gap-y-2 font-mono text-[13px]">
+      <nav
+        aria-label="Not found navigation"
+        className="mt-6 flex flex-wrap gap-x-5 gap-y-2 font-mono text-[13px]"
+      >
         <Link to="/" className="text-link">
           Home
         </Link>

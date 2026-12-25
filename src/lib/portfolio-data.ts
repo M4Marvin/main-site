@@ -18,7 +18,9 @@ export interface Profile {
   xUrl: string
   website: string
   resumeUrl: string
+  resumeIndiaUrl: string
   paperUrl: string
+  paperRepoUrl: string
   paperDoi: string
   education: Education[]
 }
@@ -78,7 +80,9 @@ export const profile: Profile = {
   xUrl: "https://x.com/PrakashMarvin",
   website: "https://m4marvin.com",
   resumeUrl: "https://resume.m4marvin.com",
-  paperUrl: "https://github.com/M4Marvin/Hydration_Free_Energies_Prediction",
+  resumeIndiaUrl: "https://resume.m4marvin.com/india",
+  paperUrl: "https://pubs.acs.org/doi/10.1021/acs.jpcb.4c07090",
+  paperRepoUrl: "https://github.com/M4Marvin/Hydration_Free_Energies_Prediction",
   paperDoi: "10.1021/acs.jpcb.4c07090",
   education: [
     {
@@ -115,25 +119,27 @@ export const shippedSystems: ShippedSystem[] = [
     ],
     stats: [
       { value: "4.8 ms", label: "End-to-end latency" },
-      { value: "510 + 142", label: "Rust + Android tests" },
+      { value: "48 kHz", label: "Opus · 10 ms frames" },
+      { value: "TLS 1.3 mTLS", label: "6-digit SAS pairing" },
     ],
   },
   {
     slug: "swapdock",
     name: "swapdock",
     summary:
-      "Privilege-separated Rust zero-downtime blue/green deployment engine. State lives in atomic TOML writes (temp -> fsync -> rename -> dir fsync) with a crash journal, and nginx config is derived, validated with nginx -t, reloaded, and rolled back on failure.",
+      "Privilege-separated Rust zero-downtime blue/green deployment engine. Deploy manifests and the crash journal use atomic TOML writes (temp -> fsync -> rename -> dir fsync), while runtime state uses SQLite WAL/STRICT. nginx config is derived, validated with nginx -t, reloaded, and rolled back on failure.",
     url: "https://swapdock.m4marvin.com",
     repo: "https://git.m4marvin.com/m4marvin/swapdock",
     highlights: [
       "Non-root API (token >= 16 chars, HttpOnly cookie, CSRF) talks to a root Unix-socket broker that accepts argv-only docker subcommands.",
-      "O_NOFOLLOW | O_CLOEXEC mutation locks and SQLite WAL/STRICT state.",
+      "O_NOFOLLOW | O_CLOEXEC mutation locks; runtime state in SQLite WAL/STRICT.",
       "MIT license; actively deploying m4marvin.com.",
     ],
     tech: ["Rust", "nginx", "Docker", "SQLite", "Unix sockets"],
     stats: [
-      { value: "509", label: "Rust tests" },
-      { value: "0", label: "Downtime deploys" },
+      { value: "0 downtime", label: "Port-swap deploys" },
+      { value: "argv-only", label: "No shell execution" },
+      { value: "--dry-run", label: "Every mutation" },
     ],
   },
   {
@@ -141,14 +147,16 @@ export const shippedSystems: ShippedSystem[] = [
     name: "forge-front",
     summary:
       "Custom TanStack Start + Nitro on Bun + Caddy Git forge frontend over self-hosted Forgejo. Caddy splits Git smart-HTTP (*.git, info/refs, git-upload-pack, git-receive-pack), /api/actions/*, and OCI /v2/* directly to Forgejo.",
-    repo: "https://git.m4marvin.com",
+    url: "https://git.m4marvin.com",
     highlights: [
       "Public SSR uses a 45 s TTL inflight-dedup cache and satori/resvg OG cards.",
       "/admin sits behind fail-closed Cloudflare Access JWKS JWT verification.",
-      "1,257 commits in a year.",
     ],
     tech: ["TanStack Start", "Nitro", "Bun", "Caddy", "Forgejo", "TypeScript", "Cloudflare Access"],
-    stats: [{ value: "1,257", label: "Commits / year" }],
+    stats: [
+      { value: "45 s", label: "Inflight-dedup SSR" },
+      { value: "Fail-closed", label: "CF Access JWKS" },
+    ],
   },
 ]
 
@@ -198,7 +206,7 @@ export const projects: Project[] = [
     stats: [
       { value: "1–2 days", label: "Defect check (from wks)" },
       { value: "~40%", label: "Less case time" },
-      { value: "87%", label: "Faster review (~3w → 2–4d)" },
+      { value: "80–90%", label: "Faster review (~3w → 2–4d)" },
     ],
     featured: true,
   },
@@ -288,7 +296,7 @@ export const projects: Project[] = [
         text: "Integrated virtual screening, Tanimoto similarity, and RDKit QED drug-likeness analysis into the web platform.",
       },
     ],
-    tech: ["Next.js", "React", "FastAPI", "RDKit", "CentOS"],
+    tech: ["Next.js", "React", "FastAPI", "RDKit", "Apache", "CentOS"],
     stats: [
       { value: "Thousands", label: "Peak users (server logs)" },
       { value: "No Docker", label: "Compiled for legacy CentOS" },
@@ -299,7 +307,7 @@ export const projects: Project[] = [
     slug: "mfinancialcharts",
     title: "mFinancialCharts — Browser Orderflow Engine",
     summary:
-      "Solo-built market-analysis platform used by ~5 internal traders. Daily automated ETL downloads every Binance spot (~1,100) and futures (~900) instrument plus Bybit trades from Binance's public S3 bucket with SHA checksum verification into a ~4 TB LZ4-compressed in-house Parquet data lake. The multi-canvas HTML5 Canvas engine renders per-trade footprint charts, imbalance zones, and indicators-on-indicators down to 1-second timeframes at p99 60 fps on Firefox and Chrome.",
+      "Solo-built market-analysis platform used by ~5 internal traders. Daily automated ETL downloads historical Binance spot (~1,100) and futures (~900) instrument archives from Binance's public S3 bucket, plus live REST endpoints where applicable (including Bybit trades), with SHA checksum verification into a ~4 TB LZ4-compressed in-house Parquet data lake. The multi-canvas HTML5 Canvas engine renders per-trade footprint charts, imbalance zones, and indicators-on-indicators down to 1-second timeframes at p99 60 fps on Firefox and Chrome.",
     role: "Founding Engineer",
     org: "mFinancialCharts",
     period: "Aug 2023 – Sep 2024",
@@ -311,7 +319,7 @@ export const projects: Project[] = [
     contributions: [
       {
         label: "Backend",
-        text: "Daily automated ETL downloads every Binance spot (~1,100) and futures (~900) instrument plus Bybit trades from Binance's public S3 bucket with SHA checksum verification, into a ~4 TB LZ4-compressed in-house Parquet data lake read with Polars via Python. Bitcoin averages 2M trades/day (30M peaks; single file ~10M trades).",
+        text: "Daily automated ETL downloads historical Binance spot (~1,100) and futures (~900) instrument archives from Binance's public S3 bucket, plus live REST endpoints where applicable (including Bybit trades), with SHA checksum verification into a ~4 TB LZ4-compressed in-house Parquet data lake read with Polars via Python. Bitcoin averages 2M trades/day (30M peaks; single file ~10M trades).",
       },
       {
         label: "API",

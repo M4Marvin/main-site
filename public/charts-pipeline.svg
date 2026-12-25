@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 880 500" width="880" height="500" role="img" aria-label="Data pipeline: Phase A offline ETL writes a Parquet lake and file index; Phase B online serving reads them through FastAPI and Polars to Canvas.">
   <defs>
     <style>
-      .t{font-family:'Geist Variable',ui-sans-serif,system-ui,sans-serif;font-weight:600;fill:#fafafa}
-      .te{font-family:'Geist Variable',ui-sans-serif,system-ui,sans-serif;font-weight:600;fill:#34d399}
-      .er{font-family:'Geist Variable',ui-sans-serif,system-ui,sans-serif;font-weight:600;fill:#f87171}
-      .m{font-family:'IBM Plex Mono',ui-monospace,monospace;fill:#d4d4d8}
-      .d{font-family:'IBM Plex Mono',ui-monospace,monospace;fill:#a1a1aa}
-      .em{font-family:'IBM Plex Mono',ui-monospace,monospace;fill:#34d399}
-      .k{font-family:'IBM Plex Mono',ui-monospace,monospace;fill:#a1a1aa;letter-spacing:1.2px}
-      .kem{font-family:'IBM Plex Mono',ui-monospace,monospace;fill:#34d399;letter-spacing:1.2px}
-      .ker{font-family:'IBM Plex Mono',ui-monospace,monospace;fill:#f87171;letter-spacing:1.2px}
+      .t{font-family:ui-sans-serif,system-ui,sans-serif;font-weight:600;fill:#fafafa}
+      .te{font-family:ui-sans-serif,system-ui,sans-serif;font-weight:600;fill:#34d399}
+      .er{font-family:ui-sans-serif,system-ui,sans-serif;font-weight:600;fill:#f87171}
+      .m{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;fill:#d4d4d8}
+      .d{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;fill:#a1a1aa}
+      .em{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;fill:#34d399}
+      .k{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;fill:#a1a1aa;letter-spacing:1.2px}
+      .kem{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;fill:#34d399;letter-spacing:1.2px}
+      .ker{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;fill:#f87171;letter-spacing:1.2px}
     </style>
     <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
       <circle cx="1" cy="1" r="1" fill="#18181b"/>
@@ -23,38 +23,38 @@
 <text class="k" x="24" y="34" font-size="10.5">DATA PIPELINE · TWO NON-OVERLAPPING PHASES</text>
   <rect x="32" y="62" width="392" height="348" rx="5" fill="#0c0c0e" stroke="#27272a" stroke-width="1" stroke-dasharray="6 5"/>
   <rect x="456" y="62" width="392" height="348" rx="5" fill="#0c0c0e" stroke="#27272a" stroke-width="1" stroke-dasharray="6 5"/>
-  <text class="k" x="52" y="90" font-size="9.5">PHASE A · OFFLINE ETL</text>
-  <text class="k" x="476" y="90" font-size="9.5">PHASE B · ONLINE SERVING</text>
+  <text class="k" x="52" y="90" font-size="10">PHASE A · OFFLINE ETL</text>
+  <text class="k" x="476" y="90" font-size="10">PHASE B · ONLINE SERVING</text>
   <rect x="60" y="106" width="336" height="56" rx="5" fill="#111113" stroke="#3f3f46" stroke-width="1.25"/><line x1="70" y1="107.5" x2="386" y2="107.5" stroke="#52525b" stroke-opacity="0.45"/>
   <text class="t" x="72" y="130" font-size="12.5">01  Exchange Archives</text>
-  <text class="d" x="72" y="150" font-size="8.5">Binance S3 + Bybit · .csv.gz + SHA check</text>
+  <text class="d" x="72" y="150" font-size="10">Binance S3 + Bybit · .csv.gz + SHA check</text>
   <rect x="484" y="106" width="336" height="56" rx="5" fill="#111113" stroke="#3f3f46" stroke-width="1.25"/><line x1="494" y1="107.5" x2="810" y2="107.5" stroke="#52525b" stroke-opacity="0.45"/>
   <text class="t" x="496" y="130" font-size="12.5">01  Browser Client</text>
-  <text class="d" x="496" y="150" font-size="8.5">React · TanStack Query · Zustand</text>
+  <text class="d" x="496" y="150" font-size="10">React · TanStack Query · Zustand</text>
   <path d="M228 163 L228 176" fill="none" stroke="#a1a1aa" stroke-width="1.5" stroke-linecap="round" marker-end="url(#arrow)"/>
   <path d="M652 163 L652 176" fill="none" stroke="#a1a1aa" stroke-width="1.5" stroke-linecap="round" marker-end="url(#arrow)"/>
   <rect x="60" y="178" width="336" height="56" rx="5" fill="#111113" stroke="#3f3f46" stroke-width="1.25"/><line x1="70" y1="179.5" x2="386" y2="179.5" stroke="#52525b" stroke-opacity="0.45"/>
   <text class="t" x="72" y="202" font-size="12.5">02  Typer CLI</text>
-  <text class="d" x="72" y="222" font-size="8.5">21 commands · 4 groups · async aiohttp</text>
+  <text class="d" x="72" y="222" font-size="10">21 commands · 4 groups · async aiohttp</text>
   <rect x="484" y="178" width="336" height="56" rx="5" fill="#111113" stroke="#3f3f46" stroke-width="1.25"/><line x1="494" y1="179.5" x2="810" y2="179.5" stroke="#52525b" stroke-opacity="0.45"/>
   <text class="t" x="496" y="202" font-size="12.5">02  FastAPI + Uvicorn</text>
-  <text class="d" x="496" y="222" font-size="8.5">12 endpoints · GET /ohlc · POST /indicator</text>
+  <text class="d" x="496" y="222" font-size="10">12 endpoints · GET /ohlc · POST /indicator</text>
   <path d="M228 235 L228 248" fill="none" stroke="#a1a1aa" stroke-width="1.5" stroke-linecap="round" marker-end="url(#arrow)"/>
   <path d="M652 235 L652 248" fill="none" stroke="#a1a1aa" stroke-width="1.5" stroke-linecap="round" marker-end="url(#arrow)"/>
   <rect x="60" y="250" width="336" height="56" rx="5" fill="#111113" stroke="#3f3f46" stroke-width="1.25"/><line x1="70" y1="251.5" x2="386" y2="251.5" stroke="#52525b" stroke-opacity="0.45"/>
   <text class="t" x="72" y="274" font-size="12.5">03  Polars + PyArrow</text>
-  <text class="d" x="72" y="294" font-size="8.5">CSV → LZ4 Parquet · 5s_candles + all_trades</text>
+  <text class="d" x="72" y="294" font-size="10">CSV → LZ4 Parquet · 5s_candles + all_trades</text>
   <rect x="484" y="250" width="336" height="56" rx="5" fill="#111113" stroke="#3f3f46" stroke-width="1.25"/><line x1="494" y1="251.5" x2="810" y2="251.5" stroke="#52525b" stroke-opacity="0.45"/>
   <text class="t" x="496" y="274" font-size="12.5">03  In-Memory File Index</text>
-  <text class="d" x="496" y="294" font-size="8.5">Market → Symbol → Year → Month → Day</text>
+  <text class="d" x="496" y="294" font-size="10">Market → Symbol → Year → Month → Day</text>
   <path d="M228 307 L228 320" fill="none" stroke="#a1a1aa" stroke-width="1.5" stroke-linecap="round" marker-end="url(#arrow)"/>
   <path d="M652 307 L652 320" fill="none" stroke="#a1a1aa" stroke-width="1.5" stroke-linecap="round" marker-end="url(#arrow)"/>
   <rect x="60" y="322" width="336" height="56" rx="5" fill="#111113" stroke="#3f3f46" stroke-width="1.25"/><line x1="70" y1="323.5" x2="386" y2="323.5" stroke="#52525b" stroke-opacity="0.45"/>
   <text class="t" x="72" y="346" font-size="12.5">04  Parquet Lake + file_index.csv</text>
-  <text class="d" x="72" y="366" font-size="8.5">~4 TB LZ4 · {ex}/{mkt}/{sym}/{Y}/{M}/{D}/</text>
+  <text class="d" x="72" y="366" font-size="10">~4 TB LZ4 · {ex}/{mkt}/{sym}/{Y}/{M}/{D}/</text>
   <rect x="484" y="322" width="336" height="56" rx="5" fill="#111113" stroke="#3f3f46" stroke-width="1.25"/><line x1="494" y1="323.5" x2="810" y2="323.5" stroke="#52525b" stroke-opacity="0.45"/>
   <text class="t" x="496" y="346" font-size="12.5">04  Polars Resample → Canvas 2D</text>
-  <text class="d" x="496" y="366" font-size="8.5">trades_to_footprint · 11 custom renderers · p99 60fps</text>
+  <text class="d" x="496" y="366" font-size="10">trades_to_footprint · 11 custom renderers · p99 60fps</text>
   <path d="M396 350 H440 V278 H482" fill="none" stroke="#34d399" stroke-width="1.5" stroke-linecap="round" marker-end="url(#arrow-em)"/>
-  <rect x="400.0" y="299.0" width="80" height="30" rx="3" fill="#09090b" stroke="#27272a" stroke-width="1"/><text class="m" x="440" y="311.9" font-size="8" text-anchor="middle">Shared State</text><text class="m" x="440" y="321.9" font-size="8" text-anchor="middle">(read-only)</text>
+  <rect x="400.0" y="299.0" width="80" height="30" rx="3" fill="#09090b" stroke="#27272a" stroke-width="1"/><text class="m" x="440" y="311.9" font-size="10" text-anchor="middle">Shared State</text><text class="m" x="440" y="321.9" font-size="10" text-anchor="middle">(read-only)</text>
 </svg>

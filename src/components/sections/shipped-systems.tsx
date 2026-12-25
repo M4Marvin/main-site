@@ -1,7 +1,9 @@
 import { useState } from "react"
 import { ArrowRight, ArrowUpRight } from "lucide-react"
 import { profile, shippedSystems } from "@/lib/portfolio-data"
+import type { Stat } from "@/lib/portfolio-data"
 import { Reveal } from "@/components/ui/reveal"
+import { SegmentedControl } from "@/components/ui/segmented-control"
 import { cn } from "@/lib/utils"
 
 function getSystem(slug: string) {
@@ -63,29 +65,36 @@ function InlineArrow() {
   )
 }
 
-function SegmentButton({
-  active,
-  onClick,
-  children,
-}: {
-  active: boolean
-  onClick: () => void
-  children: string
-}) {
+const AUDIO_VIEWS = [
+  { id: "hardware", label: "Hardware" },
+  { id: "audio", label: "Signal Path" },
+  { id: "security", label: "mTLS + SAS" },
+] as const
+
+const SWAPDOCK_VIEWS = [
+  { id: "cutover", label: "Blue / Green" },
+  { id: "broker", label: "Broker Boundary" },
+] as const
+
+function SystemStats({ stats, className }: { stats: Stat[]; className?: string }) {
   return (
-    <button
-      type="button"
-      aria-pressed={active}
-      onClick={onClick}
-      className={cn(
-        "segment-btn rounded-sm border px-2 py-1 text-[11px]",
-        active
-          ? "border-border-strong bg-foreground text-background"
-          : "border-border bg-surface text-muted-foreground",
-      )}
-    >
-      {children}
-    </button>
+    <div className={cn("font-mono tabular-nums", className)}>
+      <div
+        className={cn(
+          "grid gap-3",
+          stats.length === 2 ? "grid-cols-2" : "grid-cols-1 sm:grid-cols-3",
+        )}
+      >
+        {stats.map((stat) => (
+          <div key={stat.label}>
+            <p className="text-[1.05rem] font-medium tracking-[-0.02em] text-foreground">
+              {stat.value}
+            </p>
+            <p className="mt-0.5 text-[11px] text-muted-foreground">{stat.label}</p>
+          </div>
+        ))}
+      </div>
+    </div>
   )
 }
 
@@ -108,45 +117,37 @@ function AudioPipelineInspector() {
                 ? "AUDIO PIPELINE"
                 : "ZERO-TRUST AUTH"}
           </span>
-          <div role="group" aria-label="Audio pipeline view" className="flex items-center gap-1">
-            <SegmentButton active={view === "hardware"} onClick={() => setView("hardware")}>
-              Hardware
-            </SegmentButton>
-            <SegmentButton active={view === "audio"} onClick={() => setView("audio")}>
-              Signal Path
-            </SegmentButton>
-            <SegmentButton active={view === "security"} onClick={() => setView("security")}>
-              mTLS + SAS
-            </SegmentButton>
-          </div>
+          <SegmentedControl
+            label="Audio pipeline view"
+            options={AUDIO_VIEWS}
+            value={view}
+            onChange={setView}
+          />
         </div>
 
         {view === "hardware" ? (
           <div className="mt-3">
-            <div className="overflow-hidden rounded-sm border border-border bg-background">
+            <div
+              className="overflow-hidden rounded-sm border border-border bg-background"
+              style={{ aspectRatio: "16 / 10" }}
+            >
               <img
                 key={activeRender.src}
                 src={activeRender.src}
                 alt={activeRender.alt}
                 width={activeRender.width}
                 height={activeRender.height}
-                style={{ aspectRatio: "16 / 10" }}
-                className="h-full w-full object-cover"
+                className="h-full w-full bg-surface object-contain"
               />
             </div>
             <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3">
               <span className="text-[11px] text-muted-foreground">{activeRender.caption}</span>
-              <div role="group" aria-label="Studio render view" className="flex items-center gap-1">
-                {hardwareViews.map((item) => (
-                  <SegmentButton
-                    key={item.id}
-                    active={hardwareView === item.id}
-                    onClick={() => setHardwareView(item.id)}
-                  >
-                    {item.label}
-                  </SegmentButton>
-                ))}
-              </div>
+              <SegmentedControl
+                label="Studio render view"
+                options={hardwareViews}
+                value={hardwareView}
+                onChange={setHardwareView}
+              />
             </div>
           </div>
         ) : view === "audio" ? (
@@ -226,14 +227,12 @@ function SwapdockInspector() {
           <span className="signal-dot" aria-hidden="true" />
           Deployment Engine
         </span>
-        <div role="group" aria-label="Swapdock view" className="flex items-center gap-1">
-          <SegmentButton active={view === "cutover"} onClick={() => setView("cutover")}>
-            Blue / Green
-          </SegmentButton>
-          <SegmentButton active={view === "broker"} onClick={() => setView("broker")}>
-            Broker Boundary
-          </SegmentButton>
-        </div>
+        <SegmentedControl
+          label="Swapdock view"
+          options={SWAPDOCK_VIEWS}
+          value={view}
+          onChange={setView}
+        />
       </div>
 
       {view === "cutover" ? (
@@ -283,7 +282,8 @@ function SwapdockInspector() {
             drain keepalive <InlineArrow /> stop old
           </p>
           <p className="mt-1.5 text-[11px] leading-[1.35] text-chart-2">
-            TOML: temp -&gt; fsync -&gt; rename -&gt; dir fsync · crash journal
+            TOML deploy manifests + crash journal: temp -&gt; fsync -&gt; rename -&gt; dir fsync ·
+            SQLite WAL/STRICT runtime state
           </p>
         </div>
       ) : (
@@ -361,33 +361,9 @@ export function ShippedSystems() {
               <p className="mt-1 font-mono text-[11px] tracking-[0.08em] text-muted-foreground uppercase">
                 Rust · Android · QUIC
               </p>
-              <p className="mt-4 text-[0.98rem] leading-[1.35] text-chart-2">
-                Rust + Android wireless microphone and PC audio monitor over QUIC unreliable
-                datagrams (quinn 0.11). Five Rust crates bridged through UniFFI 0.32.2 and Oboe 1.11
-                C++ (FullDuplexStream), running Blackman-Harris sinc ASRC (rubato), DeepFilterNet3
-                (tract-onnx), and RNNoise straight into PipeWire or WASAPI.
-              </p>
+              <p className="mt-4 text-[0.98rem] leading-[1.35] text-chart-2">{omamic.summary}</p>
             </div>
-            <div className="mt-6 grid grid-cols-3 gap-3 border-t border-border pt-4 font-mono tabular-nums">
-              <div>
-                <p className="text-[1.05rem] font-medium tracking-[-0.02em] text-foreground">
-                  4.8 ms
-                </p>
-                <p className="mt-0.5 text-[11px] text-muted-foreground">wire latency</p>
-              </div>
-              <div>
-                <p className="text-[1.05rem] font-medium tracking-[-0.02em] text-foreground">
-                  510 + 142
-                </p>
-                <p className="mt-0.5 text-[11px] text-muted-foreground">Rust + Android tests</p>
-              </div>
-              <div>
-                <p className="text-[1.05rem] font-medium tracking-[-0.02em] text-foreground">
-                  48 kHz
-                </p>
-                <p className="mt-0.5 text-[11px] text-muted-foreground">Opus / 10 ms</p>
-              </div>
-            </div>
+            <SystemStats stats={omamic.stats} className="mt-6 border-t border-border pt-4" />
           </div>
           <div className="md:col-span-7">
             <AudioPipelineInspector />
@@ -432,27 +408,10 @@ export function ShippedSystems() {
             <p className="mt-1 font-mono text-[11px] tracking-[0.08em] text-muted-foreground uppercase">
               Rust · MIT · Actively deploys m4marvin.com
             </p>
-            <p className="mt-4 text-[0.98rem] leading-[1.35] text-chart-2">
-              Privilege-separated single-binary Rust blue/green deployment engine (axum, tokio,
-              rustls, SQLite WAL/STRICT). One TOML file per app is the source of truth; nginx config
-              is derived, verified with nginx -t, and rolled back automatically on failure.
-            </p>
+            <p className="mt-4 text-[0.98rem] leading-[1.35] text-chart-2">{swapdock.summary}</p>
             <SwapdockInspector />
           </div>
-          <p className="mt-5 flex flex-wrap gap-x-6 gap-y-2 border-t border-border pt-4 font-mono text-xs tabular-nums">
-            <span>
-              <span className="text-foreground">509</span>{" "}
-              <span className="text-muted-foreground">Rust tests</span>
-            </span>
-            <span>
-              <span className="text-foreground">Zero-downtime</span>{" "}
-              <span className="text-muted-foreground">port swaps</span>
-            </span>
-            <span>
-              <span className="text-foreground">--dry-run</span>{" "}
-              <span className="text-muted-foreground">every mutation</span>
-            </span>
-          </p>
+          <SystemStats stats={swapdock.stats} className="mt-5 border-t border-border pt-4" />
         </Reveal>
 
         <Reveal className="surface-card flex flex-col justify-between rounded-sm p-5 sm:p-6 md:col-span-5">
@@ -462,7 +421,7 @@ export function ShippedSystems() {
                 forge-front
               </h3>
               <a
-                href={forgeFront.repo}
+                href={forgeFront.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-action-link font-mono text-[13px]"
@@ -478,11 +437,7 @@ export function ShippedSystems() {
             <p className="mt-1 font-mono text-[11px] tracking-[0.08em] text-muted-foreground uppercase">
               TanStack Start · Bun · Caddy
             </p>
-            <p className="mt-4 text-[0.98rem] leading-[1.35] text-chart-2">
-              Custom Git forge frontend over self-hosted Forgejo. Caddy splits smart-HTTP Git and
-              OCI endpoints directly to Forgejo while SSR pages run through a 45 s inflight-dedup
-              cache with satori/resvg OG cards.
-            </p>
+            <p className="mt-4 text-[0.98rem] leading-[1.35] text-chart-2">{forgeFront.summary}</p>
             <div className="mt-5 overflow-hidden rounded-sm border border-border bg-background font-mono text-[11px]">
               <div className="flex items-baseline justify-between gap-3 border-b border-border bg-surface px-3 py-2 text-[11px] tracking-[0.08em] text-muted-foreground uppercase">
                 <span>Path / Match</span>
@@ -504,16 +459,7 @@ export function ShippedSystems() {
               </div>
             </div>
           </div>
-          <p className="mt-5 flex flex-wrap gap-x-6 gap-y-2 border-t border-border pt-4 font-mono text-xs tabular-nums">
-            <span>
-              <span className="text-foreground">1,257</span>{" "}
-              <span className="text-muted-foreground">commits / yr</span>
-            </span>
-            <span>
-              <span className="text-foreground">45 s</span>{" "}
-              <span className="text-muted-foreground">SSR cache TTL</span>
-            </span>
-          </p>
+          <SystemStats stats={forgeFront.stats} className="mt-5 border-t border-border pt-4" />
         </Reveal>
       </div>
     </section>

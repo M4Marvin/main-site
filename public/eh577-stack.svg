@@ -1,15 +1,15 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 460" width="840" height="460" role="img" aria-label="Linux biometric stack: apps through fprintd, custom libfprint, eh577 driver and vendor engine to the USB sensor, with distro libfprint untouched alongside.">
   <defs>
     <style>
-      .t{font-family:'Geist Variable',ui-sans-serif,system-ui,sans-serif;font-weight:600;fill:#fafafa}
-      .te{font-family:'Geist Variable',ui-sans-serif,system-ui,sans-serif;font-weight:600;fill:#34d399}
-      .er{font-family:'Geist Variable',ui-sans-serif,system-ui,sans-serif;font-weight:600;fill:#f87171}
-      .m{font-family:'IBM Plex Mono',ui-monospace,monospace;fill:#d4d4d8}
-      .d{font-family:'IBM Plex Mono',ui-monospace,monospace;fill:#a1a1aa}
-      .em{font-family:'IBM Plex Mono',ui-monospace,monospace;fill:#34d399}
-      .k{font-family:'IBM Plex Mono',ui-monospace,monospace;fill:#a1a1aa;letter-spacing:1.2px}
-      .kem{font-family:'IBM Plex Mono',ui-monospace,monospace;fill:#34d399;letter-spacing:1.2px}
-      .ker{font-family:'IBM Plex Mono',ui-monospace,monospace;fill:#f87171;letter-spacing:1.2px}
+      .t{font-family:ui-sans-serif,system-ui,sans-serif;font-weight:600;fill:#fafafa}
+      .te{font-family:ui-sans-serif,system-ui,sans-serif;font-weight:600;fill:#34d399}
+      .er{font-family:ui-sans-serif,system-ui,sans-serif;font-weight:600;fill:#f87171}
+      .m{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;fill:#d4d4d8}
+      .d{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;fill:#a1a1aa}
+      .em{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;fill:#34d399}
+      .k{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;fill:#a1a1aa;letter-spacing:1.2px}
+      .kem{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;fill:#34d399;letter-spacing:1.2px}
+      .ker{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;fill:#f87171;letter-spacing:1.2px}
     </style>
     <pattern id="dots" width="24" height="24" patternUnits="userSpaceOnUse">
       <circle cx="1" cy="1" r="1" fill="#18181b"/>
@@ -23,27 +23,27 @@
 <text class="k" x="24" y="34" font-size="10.5">LINUX BIOMETRIC STACK · SIDE-BY-SIDE REVERSIBLE INSTALL</text>
   <rect x="120" y="66" width="380" height="52" rx="5" fill="#111113" stroke="#3f3f46" stroke-width="1.25"/><line x1="130" y1="67.5" x2="490" y2="67.5" stroke="#52525b" stroke-opacity="0.45"/>
   <text class="t" x="136" y="90" font-size="12.5">Apps</text>
-  <text class="d" x="136" y="110" font-size="8.5">sudo · login · polkit</text>
+  <text class="d" x="136" y="110" font-size="10">sudo · login · polkit</text>
   <rect x="120" y="134" width="380" height="52" rx="5" fill="#111113" stroke="#3f3f46" stroke-width="1.25"/><line x1="130" y1="135.5" x2="490" y2="135.5" stroke="#52525b" stroke-opacity="0.45"/>
   <text class="t" x="136" y="158" font-size="12.5">fprintd</text>
-  <text class="d" x="136" y="178" font-size="8.5">D-Bus daemon</text>
+  <text class="d" x="136" y="178" font-size="10">D-Bus daemon</text>
   <rect x="120" y="202" width="380" height="52" rx="5" fill="#111113" stroke="#3f3f46" stroke-width="1.25"/><line x1="130" y1="203.5" x2="490" y2="203.5" stroke="#52525b" stroke-opacity="0.45"/>
   <text class="t" x="136" y="226" font-size="12.5">Custom libfprint</text>
-  <text class="d" x="136" y="246" font-size="8.5">/usr/local/lib/eh577</text>
+  <text class="d" x="136" y="246" font-size="10">/usr/local/lib/eh577</text>
   <rect x="120" y="270" width="380" height="80" rx="5" fill="#111113" stroke="#3f3f46" stroke-width="1.25"/><line x1="130" y1="271.5" x2="490" y2="271.5" stroke="#52525b" stroke-opacity="0.45"/>
   <text class="t" x="136" y="292" font-size="12.5">eh577 driver</text>
-  <text class="d" x="136" y="314" font-size="8.5">capture · enroll · verify</text>
-  <text class="d" x="136" y="330" font-size="8.5">vendor eh577-engine.so (matching)</text>
+  <text class="d" x="136" y="314" font-size="10">capture · enroll · verify</text>
+  <text class="d" x="136" y="330" font-size="10">vendor eh577-engine.so (matching)</text>
   <rect x="120" y="366" width="380" height="52" rx="5" fill="#111113" stroke="#3f3f46" stroke-width="1.25"/><line x1="130" y1="367.5" x2="490" y2="367.5" stroke="#52525b" stroke-opacity="0.45"/>
   <text class="t" x="136" y="390" font-size="12.5">USB sensor</text>
-  <text class="d" x="136" y="410" font-size="8.5">1c7a:0577</text>
+  <text class="d" x="136" y="410" font-size="10">1c7a:0577</text>
   <path d="M310 120 L310 132" fill="none" stroke="#a1a1aa" stroke-width="1.5" stroke-linecap="round" marker-end="url(#arrow)"/>
   <path d="M310 188 L310 200" fill="none" stroke="#a1a1aa" stroke-width="1.5" stroke-linecap="round" marker-end="url(#arrow)"/>
   <path d="M310 256 L310 268" fill="none" stroke="#a1a1aa" stroke-width="1.5" stroke-linecap="round" marker-end="url(#arrow)"/>
   <path d="M310 352 L310 364" fill="none" stroke="#a1a1aa" stroke-width="1.5" stroke-linecap="round" marker-end="url(#arrow)"/>
   <rect x="544" y="202" width="248" height="148" rx="5" fill="#0e0e10" stroke="#3f3f46" stroke-width="1.25" stroke-dasharray="5 4"/><line x1="554" y1="203.5" x2="782" y2="203.5" stroke="#52525b" stroke-opacity="0.45"/>
   <text class="t" x="560" y="238" font-size="12.5">Distro libfprint</text>
-  <text class="d" x="560" y="262" font-size="8.5">untouched · reversible</text>
-  <text class="d" x="560" y="278" font-size="8.5">fallback</text>
+  <text class="d" x="560" y="262" font-size="10">untouched · reversible</text>
+  <text class="d" x="560" y="278" font-size="10">fallback</text>
   <path d="M544 228 H524 V160 H503" fill="none" stroke="#a1a1aa" stroke-width="1.5" stroke-linecap="round" stroke-dasharray="4 4" marker-end="url(#arrow)"/>
 </svg>

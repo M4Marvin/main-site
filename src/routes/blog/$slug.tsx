@@ -50,7 +50,10 @@ function BlogPost() {
       </article>
 
       {(prevPost || nextPost) && (
-        <nav className="mt-16 flex items-start justify-between gap-8 border-t border-border pt-8">
+        <nav
+          className="mt-16 flex flex-wrap items-start justify-between gap-8 border-t border-border pt-8"
+          aria-label="Post navigation"
+        >
           {prevPost ? (
             <Link
               to="/blog/$slug"

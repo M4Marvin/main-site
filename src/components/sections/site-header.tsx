@@ -4,12 +4,11 @@ import { profile } from "@/lib/portfolio-data"
 
 export function SiteHeader() {
   const pathname = useRouterState({ select: (s) => s.location.pathname })
-  const writing = pathname.startsWith("/blog")
-  const work = pathname.startsWith("/work")
+  const writing = pathname === "/blog"
 
   return (
     <header className="site-header-bar sticky top-0 z-40 w-full">
-      <div className="mx-auto flex max-w-[72rem] flex-col gap-2 px-4 py-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-8 sm:py-3">
+      <div className="mx-auto flex max-w-[72rem] flex-col gap-2 px-5 py-2.5 sm:flex-row sm:items-center sm:justify-between sm:gap-6 sm:px-8 sm:py-3">
         <Link to="/" className="name-link flex items-baseline self-start">
           <span className="text-[0.95rem] font-medium tracking-[-0.02em] text-foreground">
             Marvin V Prakash
@@ -20,14 +19,14 @@ export function SiteHeader() {
         </Link>
         <nav
           aria-label="Primary"
-          className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-[10px] whitespace-nowrap sm:justify-end sm:gap-x-5 sm:text-[13px]"
+          className="flex flex-wrap items-center gap-x-2.5 gap-y-1 font-mono text-xs whitespace-nowrap sm:justify-end sm:gap-x-5 sm:text-[13px]"
         >
-          <a href="/#systems" className="nav-link">
+          <Link to="/" hash="systems" className="nav-link">
             Systems
-          </a>
-          <a href="/#work" className="nav-link" aria-current={work ? "location" : undefined}>
+          </Link>
+          <Link to="/" hash="work" className="nav-link">
             Work
-          </a>
+          </Link>
           <Link to="/blog" className="nav-link" aria-current={writing ? "page" : undefined}>
             Writing
           </Link>

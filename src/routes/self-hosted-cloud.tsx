@@ -1,48 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router"
 import { ArrowLeft, ArrowUpRight } from "lucide-react"
-import { Image } from "@unpic/react"
 import { Typeset } from "@/components/ui/typeset"
+import { Diagram } from "@/components/ui/diagram"
 
 export const Route = createFileRoute("/self-hosted-cloud")({
   component: SelfHostedCloudPage,
 })
-
-function Diagram({
-  src,
-  alt,
-  caption,
-  width,
-  height,
-}: {
-  src: string
-  alt: string
-  caption: string
-  width: number
-  height: number
-}) {
-  return (
-    <figure className="my-8">
-      <div
-        className="rounded-sm border border-border bg-background p-2 sm:p-4 overflow-x-auto"
-        tabIndex={0}
-        role="region"
-        aria-label={alt}
-      >
-        <Image
-          src={src}
-          alt={alt}
-          width={width}
-          height={height}
-          layout="constrained"
-          className="min-w-[44rem] sm:min-w-0"
-        />
-      </div>
-      <figcaption className="mt-2 text-center font-mono text-xs text-muted-foreground">
-        {caption}
-      </figcaption>
-    </figure>
-  )
-}
 
 function SelfHostedCloudPage() {
   return (
@@ -59,10 +22,10 @@ function SelfHostedCloudPage() {
           </Link>
         </p>
 
-        <h1>My Personal Cloud: Two Boxes, One Tunnel, Zero Public Service Ports</h1>
+        <h1>My Personal Cloud: Two Boxes, One Tunnel, Zero Public App Ports</h1>
 
         <p>
-          Eight services, one Hetzner Cloud CX32-class VPS, one Cloudflare tunnel, and a Tailscale
+          Eleven services, one Hetzner Cloud CX32-class VPS, one Cloudflare tunnel, and a Tailscale
           tailnet. No third-party SaaS holding my data, zero exposed application ports. The only
           public service port is key-only SSH on port <code>3232</code> (no root login, fail2ban).
           Public services deploy with <code>swapdock</code> blue/green port swaps. This is how I run
@@ -91,8 +54,8 @@ function SelfHostedCloudPage() {
 
         <p>
           The mental model that made the rest of this design obvious is that the box sits on two
-          separate, untrusted networks. One is public, one is private, and they are wired together
-          by nothing but routing rules.
+          separate networks of different trust: one public and untrusted, one private and trusted,
+          wired together by nothing but routing rules.
         </p>
 
         <p>
@@ -115,11 +78,11 @@ function SelfHostedCloudPage() {
 
         <p>
           What goes on which network is a deliberate decision. Anything I want the world to use
-          &mdash; Git, password vault, file server, charts, this site &mdash; goes on the public
-          tunnel. Anything I only want for myself &mdash; media servers, internal admin UIs, the
-          Forgejo SSH endpoint, the database sockets &mdash; goes on the tailnet. The two networks
-          are not symmetric. The public one is heavily filtered, the private one is trusted, and the
-          box is the bridge between them.
+          &mdash; Git, password vault, file server, charts, omamic, swapdock, this site &mdash; goes
+          on the public tunnel. Anything I only want for myself &mdash; media servers, internal
+          admin UIs, the Forgejo SSH endpoint, the database sockets &mdash; goes on the tailnet. The
+          two networks are not symmetric. The public one is heavily filtered, the private one is
+          trusted, and the box is the bridge between them.
         </p>
 
         <h2>Cloudflare Tunnels</h2>
@@ -150,10 +113,11 @@ function SelfHostedCloudPage() {
           404. The same tunnel UUID (<code>ffd206b8-...</code>) is referenced by both the root-owned
           and user-owned configs; the dashboard drives most changes, but I keep the user-mode copy
           editable so I can tweak routing without sudo. The full mapping: <code>m4marvin.com</code>{" "}
-          reaches the portfolio, <code>git.m4marvin.com</code> reaches Forgejo, and{" "}
-          <code>charts.m4marvin.com</code> reaches the charts app. The catch-all matters: any other
-          hostname that resolves to the tunnel gets a 404, which is the only sensible answer for a
-          host that should not be reaching into my infrastructure on a guess.
+          reaches the portfolio, <code>git.m4marvin.com</code> reaches Forgejo,{" "}
+          <code>charts.m4marvin.com</code> reaches the charts app, <code>omamic.m4marvin.com</code>{" "}
+          reaches omamic, and <code>swapdock.m4marvin.com</code> reaches swapdock. The catch-all
+          matters: any other hostname that resolves to the tunnel gets a 404, which is the only
+          sensible answer for a host that should not be reaching into my infrastructure on a guess.
         </p>
 
         <h2>Tailscale</h2>
@@ -207,17 +171,34 @@ function SelfHostedCloudPage() {
           height={560}
         />
 
-        <div className="not-prose my-6 overflow-x-auto">
+        <div
+          className="not-prose my-6 overflow-x-auto"
+          tabIndex={0}
+          role="region"
+          aria-label="Service stack table"
+        >
           <table className="w-full text-left text-sm">
+            <caption className="mb-2 text-left font-mono text-xs text-muted-foreground">
+              Services by network exposure
+            </caption>
             <thead>
               <tr className="border-b border-border">
-                <th className="py-2 pr-4 font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground">
+                <th
+                  scope="col"
+                  className="py-2 pr-4 font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground"
+                >
                   Service
                 </th>
-                <th className="py-2 pr-4 font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground">
+                <th
+                  scope="col"
+                  className="py-2 pr-4 font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground"
+                >
                   Exposure
                 </th>
-                <th className="py-2 font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground">
+                <th
+                  scope="col"
+                  className="py-2 font-mono text-xs uppercase tracking-[0.08em] text-muted-foreground"
+                >
                   Role
                 </th>
               </tr>
@@ -282,6 +263,17 @@ function SelfHostedCloudPage() {
                 </td>
               </tr>
               <tr>
+                <td className="py-2 pr-4 align-top font-medium">
+                  omamic (<code>omamic.m4marvin.com</code>)
+                </td>
+                <td className="py-2 pr-4 align-top font-mono text-xs text-muted-foreground">
+                  Cloudflare tunnel
+                </td>
+                <td className="py-2 align-top">
+                  Low-latency wireless microphone and PC audio monitor over QUIC.
+                </td>
+              </tr>
+              <tr>
                 <td className="py-2 pr-4 align-top font-medium">Beszel</td>
                 <td className="py-2 pr-4 align-top font-mono text-xs text-muted-foreground">
                   Tailnet only
@@ -290,10 +282,10 @@ function SelfHostedCloudPage() {
               </tr>
               <tr>
                 <td className="py-2 pr-4 align-top font-medium">
-                  <code>swapdock</code> deployments
+                  <code>swapdock</code>
                 </td>
                 <td className="py-2 pr-4 align-top font-mono text-xs text-muted-foreground">
-                  Tailnet admin
+                  Tailnet admin · public site
                 </td>
                 <td className="py-2 align-top">
                   Blue/green port swaps for <code>m4marvin.com</code> and the public stack.

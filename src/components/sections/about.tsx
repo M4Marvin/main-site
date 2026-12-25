@@ -9,8 +9,6 @@ const PHOTO_URL =
 const ROW_LABEL = "font-mono text-[10px] tracking-[0.08em] text-muted-foreground uppercase"
 
 export function About() {
-  const education = profile.education[0]
-
   return (
     <section id="about" className="border-t border-border pt-10 pb-8 sm:pt-12 sm:pb-12">
       <Reveal>
@@ -40,29 +38,42 @@ export function About() {
           </div>
 
           <div className="surface-card divide-y divide-border rounded-sm font-mono text-xs md:col-span-5">
-            {education && (
+            {profile.education.length > 0 && (
               <div className="p-4">
                 <p className={ROW_LABEL}>EDUCATION</p>
-                <p className="mt-1.5 text-chart-2">{education.degree}</p>
-                <p className="mt-1 text-muted-foreground">
-                  {education.school} · {education.year} · GPA {education.gpa}
-                </p>
+                {profile.education.map((education) => (
+                  <div key={`${education.degree}-${education.year}`} className="mt-1.5">
+                    <p className="text-chart-2">{education.degree}</p>
+                    <p className="mt-1 text-muted-foreground">
+                      {education.school} · {education.year} · GPA {education.gpa}
+                    </p>
+                  </div>
+                ))}
               </div>
             )}
 
             <div className="p-4">
               <p className={ROW_LABEL}>PUBLICATION</p>
               <p className="mt-1.5 text-chart-2 leading-relaxed">
-                Equal-contribution co-author, J. Phys. Chem. B (ACS, Jan 2025) — Physics-Based
-                Machine Learning to Predict Hydration Free Energies (DOI: {profile.paperDoi}).
+                Equal-contribution co-author,{" "}
+                <a
+                  href={profile.paperUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-link"
+                >
+                  J. Phys. Chem. B
+                </a>{" "}
+                (ACS, Jan 2025) — Physics-Based Machine Learning to Predict Hydration Free Energies
+                (DOI: {profile.paperDoi}).
               </p>
               <a
-                href={profile.paperUrl}
+                href={profile.paperRepoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-action-link mt-2"
               >
-                <span className="link-label">Repository</span>
+                <span className="link-label">Code</span>
                 <ArrowUpRight
                   className="ext-hint size-3 shrink-0"
                   strokeWidth={1.75}
