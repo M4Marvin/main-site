@@ -121,7 +121,8 @@ function ProjectFigure({ project }: { project: Project }) {
       <figure className="md:col-span-7">
         <ChartsVisual />
         <Caption>
-          Two-layer HTML5 Canvas specimen (hover for crosshair) and authentic production capture.
+          Real 60 fps Chromium capture of the footprint engine — wheel-zooming, drag-flinging, and
+          switching instruments.
         </Caption>
       </figure>
     )

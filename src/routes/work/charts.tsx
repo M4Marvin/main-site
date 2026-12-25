@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router"
 import { ArrowLeft, ArrowRight, ArrowUpRight } from "lucide-react"
 import { Image } from "@unpic/react"
 import { Typeset } from "@/components/ui/typeset"
+import { ChartsVisual } from "@/components/sections/charts-visual"
 
 export const Route = createFileRoute("/work/charts")({
   component: FootprintChartsPage,
@@ -88,6 +89,14 @@ function FootprintChartsPage() {
           </a>
           .
         </p>
+
+        <figure className="my-8">
+          <ChartsVisual />
+          <figcaption className="mt-2 text-center font-mono text-xs text-muted-foreground">
+            Real 60 fps Chromium capture of the footprint engine: wheel-zooming, drag-flinging, and
+            switching instruments, with full-resolution captures.
+          </figcaption>
+        </figure>
 
         <figure className="my-8">
           <Image
