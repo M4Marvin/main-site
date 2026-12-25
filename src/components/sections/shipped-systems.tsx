@@ -23,18 +23,35 @@ const pipelineStages = [
   { name: "06 PipeWire / WASAPI", detail: "Native Linux PipeWire & Windows WASAPI" },
 ]
 
-const vuLevels = [
-  0.18, 0.34, 0.52, 0.46, 0.28, 0.62, 0.78, 0.71, 0.55, 0.4, 0.66, 0.82, 0.74, 0.58, 0.42, 0.3,
-  0.48, 0.64, 0.52, 0.38, 0.26, 0.44, 0.32, 0.2,
-]
-
-const vuTicks = [
-  { label: "-48", x: 14, anchor: "start" as const },
-  { label: "-24", x: 110, anchor: "middle" as const },
-  { label: "-12", x: 180, anchor: "middle" as const },
-  { label: "-6", x: 248, anchor: "middle" as const },
-  { label: "0 dBFS", x: 345, anchor: "end" as const },
-]
+const hardwareViews = [
+  {
+    id: "landscape",
+    label: "Landscape",
+    src: "/omamic-desk-landscape.webp",
+    width: 1600,
+    height: 1000,
+    alt: "omamic studio desk: laptop running the PC audio monitor beside a phone running the wireless microphone",
+    caption: "50/50 landscape desk-stand",
+  },
+  {
+    id: "portrait",
+    label: "Portrait",
+    src: "/omamic-desk-portrait.webp",
+    width: 1600,
+    height: 1000,
+    alt: "omamic studio desk in portrait framing: phone microphone paired to laptop monitor",
+    caption: "60/40 portrait desk console",
+  },
+  {
+    id: "dual",
+    label: "Dual",
+    src: "/omamic-dual-mode.webp",
+    width: 1600,
+    height: 900,
+    alt: "omamic dual-mode desk: phone and laptop showing host and client audio routing together",
+    caption: "Dark & light polarity · Omarchy themes",
+  },
+] as const
 
 function InlineArrow() {
   return (
@@ -73,9 +90,11 @@ function SegmentButton({
 }
 
 function AudioPipelineInspector() {
-  const [view, setView] = useState<"audio" | "security">("audio")
+  const [view, setView] = useState<"hardware" | "audio" | "security">("hardware")
+  const [hardwareView, setHardwareView] = useState<"landscape" | "portrait" | "dual">("landscape")
   const [stageIndex, setStageIndex] = useState<number>(4)
   const activeStage = pipelineStages[stageIndex]
+  const activeRender = hardwareViews.find((item) => item.id === hardwareView) ?? hardwareViews[0]
 
   return (
     <div className="flex h-full flex-col justify-between rounded-sm border border-border bg-background p-4 font-mono text-xs">
@@ -83,9 +102,16 @@ function AudioPipelineInspector() {
         <div className="flex flex-wrap items-center justify-between gap-2 border-b border-border pb-3">
           <span className="inline-flex items-center gap-2 text-[11px] tracking-[0.08em] text-foreground uppercase">
             <span className="signal-dot" aria-hidden="true" />
-            Audio Pipeline Inspector
+            {view === "hardware"
+              ? "HARDWARE CONSOLE"
+              : view === "audio"
+                ? "AUDIO PIPELINE"
+                : "ZERO-TRUST AUTH"}
           </span>
           <div role="group" aria-label="Audio pipeline view" className="flex items-center gap-1">
+            <SegmentButton active={view === "hardware"} onClick={() => setView("hardware")}>
+              Hardware
+            </SegmentButton>
             <SegmentButton active={view === "audio"} onClick={() => setView("audio")}>
               Signal Path
             </SegmentButton>
@@ -95,7 +121,35 @@ function AudioPipelineInspector() {
           </div>
         </div>
 
-        {view === "audio" ? (
+        {view === "hardware" ? (
+          <div className="mt-3">
+            <div className="overflow-hidden rounded-sm border border-border bg-background">
+              <img
+                key={activeRender.src}
+                src={activeRender.src}
+                alt={activeRender.alt}
+                width={activeRender.width}
+                height={activeRender.height}
+                style={{ aspectRatio: "16 / 10" }}
+                className="h-full w-full object-cover"
+              />
+            </div>
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-2 border-t border-border pt-3">
+              <span className="text-[11px] text-muted-foreground">{activeRender.caption}</span>
+              <div role="group" aria-label="Studio render view" className="flex items-center gap-1">
+                {hardwareViews.map((item) => (
+                  <SegmentButton
+                    key={item.id}
+                    active={hardwareView === item.id}
+                    onClick={() => setHardwareView(item.id)}
+                  >
+                    {item.label}
+                  </SegmentButton>
+                ))}
+              </div>
+            </div>
+          </div>
+        ) : view === "audio" ? (
           <div className="mt-3">
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
               {pipelineStages.map((stage, index) => (
@@ -120,53 +174,6 @@ function AudioPipelineInspector() {
                 {activeStage.name}
               </p>
               <p className="mt-1 text-[11px] text-chart-2">{activeStage.detail}</p>
-            </div>
-            <div
-              className="mt-3 rounded-sm border border-border bg-surface px-3 py-2.5"
-              aria-hidden="true"
-            >
-              <svg viewBox="0 0 360 78" className="h-auto w-full">
-                {vuTicks.map((tick) => (
-                  <g key={tick.label}>
-                    <line
-                      x1={tick.x}
-                      y1={13}
-                      x2={tick.x}
-                      y2={17}
-                      stroke="var(--muted-foreground)"
-                      strokeWidth={1}
-                    />
-                    <text
-                      x={tick.x}
-                      y={9}
-                      textAnchor={tick.anchor}
-                      fill="var(--muted-foreground)"
-                      fontSize={7}
-                      fontFamily="var(--font-mono)"
-                    >
-                      {tick.label}
-                    </text>
-                  </g>
-                ))}
-                {vuLevels.map((level, index) => {
-                  const x = 14 + index * 14
-                  const height = level * 48
-                  return (
-                    <g key={index}>
-                      <rect x={x} y={26} width={9} height={48} rx={1} fill="var(--chart-5)" />
-                      <rect
-                        x={x}
-                        y={74 - height}
-                        width={9}
-                        height={height}
-                        rx={1}
-                        fill="var(--signal)"
-                      />
-                    </g>
-                  )
-                })}
-                <line x1={14} y1={74} x2={345} y2={74} stroke="var(--border)" strokeWidth={1} />
-              </svg>
             </div>
             <p className="mt-1.5 text-[11px] text-muted-foreground">
               48 kHz · 10 ms Opus frames · 32-slot jitter buffer
