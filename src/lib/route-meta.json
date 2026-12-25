@@ -1,7 +1,7 @@
 {
   "/": {
-    "title": "Full Stack Architect | Technical Lead",
-    "description": "I build real-time systems end to end — trading infrastructure, market-data platforms, and AI integrations that turn messy, duplicated data into tools agents can use.",
+    "title": "Senior Software Engineer",
+    "description": "I build low-latency audio, deployment, trading, and market-data systems in Rust, TypeScript, and Python. Currently leading client data and AI pipeline delivery at Morphotech Data.",
     "path": "/",
     "type": "website"
   },
@@ -12,32 +12,32 @@
     "type": "website"
   },
   "/work/morphotech": {
-    "title": "Client Data to Agent Tools at Morphotech Data",
-    "description": "Client data rebuilt for AI: schema, dedupe, migration, and 15 MCP tools over it. Senior Software Engineer leading two B2B engagements at Morphotech Data.",
+    "title": "Morphotech Data — Client Data & AI Pipelines",
+    "description": "Senior Software Engineer leading two B2B engagements at Morphotech Data. Court-filing defect detection cut from days–weeks to 1–2 days; mechanical-services review cycles cut from ~3 weeks to 2–4 days.",
     "path": "/work/morphotech",
     "type": "article"
   },
   "/work/sirius": {
-    "title": "Sirius",
-    "description": "Algorithmic trading infrastructure: p99 200ms signal-to-trade over 10,000 measurement points, 5,000+ trades a day, 106,185+ signals. Execution engine, ingestor, and desk dashboard — built end to end.",
+    "title": "Sirius — Algorithmic Trading Infrastructure",
+    "description": "Algorithmic trading infrastructure: 200 ms signal-to-trade across 50 Windows MT5 hosts on AWS, 5,000+ average daily trades, 106,185+ signals processed, 4 months zero downtime.",
     "path": "/work/sirius",
     "type": "article"
   },
   "/work/acbr": {
-    "title": "ACBR Drug Discovery Web Server",
-    "description": "ML serving platform for early-stage drug discovery at ACBR, University of Delhi — prediction, virtual screening, Tanimoto similarity, QED. Sole engineer; thousands of users.",
+    "title": "ACBR — Drug Discovery ML Serving Platform",
+    "description": "ML serving and web platform at ACBR, University of Delhi — virtual screening, Tanimoto similarity, RDKit QED, compiled for legacy CentOS without Docker. Peaked at thousands of users.",
     "path": "/work/acbr",
     "type": "article"
   },
   "/work/charts": {
-    "title": "mFinancialCharts",
-    "description": "Solo-built market-data platform: five years and ~400 coins, 4 TB Parquet, Bitcoin at 2M trades a day, footprint charts at p99 60fps on HTML5 Canvas. Public demo is a 5-symbol subset.",
+    "title": "mFinancialCharts — Browser Orderflow Engine",
+    "description": "Solo-built HTML5 Canvas footprint engine at p99 60 fps on Firefox and Chrome over ~4 TB of LZ4-compressed Parquet (~1,100 spot + ~900 futures Binance instruments, 2M average BTC trades/day) for ~5 internal traders.",
     "path": "/work/charts",
     "type": "article"
   },
   "/self-hosted-cloud": {
     "title": "Self-hosted cloud",
-    "description": "Seven services on one Hetzner VPS, a Cloudflare tunnel, and a Tailscale tailnet. SSH is the only open port; every app port is loopback.",
+    "description": "Eight services on one Hetzner VPS and a home compute box behind Cloudflare Tunnel and Tailscale, with zero exposed application ports, deployed via swapdock.",
     "path": "/self-hosted-cloud",
     "type": "article"
   },

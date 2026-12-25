@@ -2,6 +2,7 @@ export interface Education {
   degree: string
   school: string
   year: string
+  gpa: string
 }
 
 export interface Profile {
@@ -9,16 +10,16 @@ export interface Profile {
   title: string
   tagline: string
   status: string
-  scope: string
-  availability: string
-  location: string
+  experience: string
   email: string
-  phone: string
   github: string
+  codeUrl: string
   linkedin: string
+  xUrl: string
   website: string
   resumeUrl: string
-  resumeIndiaUrl: string
+  paperUrl: string
+  paperDoi: string
   education: Education[]
 }
 
@@ -30,6 +31,17 @@ export interface Contribution {
 export interface Stat {
   value: string
   label: string
+}
+
+export interface ShippedSystem {
+  slug: string
+  name: string
+  summary: string
+  url?: string
+  repo?: string
+  highlights: string[]
+  tech: string[]
+  stats: Stat[]
 }
 
 export interface Project {
@@ -54,117 +66,213 @@ export interface Project {
 
 export const profile: Profile = {
   name: "Marvin V Prakash",
-  // Archive §3: the ONE public headline string, settled 2026-10-03. It is the
-  // search target. The held title stays visible in `status` below and in the
-  // Morphotech work card — headline = target, experience = held. Do not also
-  // render a Sirius function ("Trading Systems Engineer") as a co-equal title.
-  title: "Full Stack Architect | Technical Lead",
+  title: "Senior Software Engineer",
   tagline:
-    "I build real-time systems end to end — trading infrastructure, market-data platforms, and AI integrations that turn messy, duplicated data into tools agents can use.",
+    "I build low-latency audio, deployment, trading, and market-data systems in Rust, TypeScript, and Python. Currently leading client data and AI pipeline delivery at Morphotech Data.",
   status: "Senior Software Engineer at Morphotech Data",
-  // The held title and the years sit next to the positioning headline so a
-  // reader never has to open the PDF to discover the level.
-  scope: "3+ yrs · TypeScript / Python / FastAPI · real-time trading, market data, AI tooling",
-  availability: "UAE visa to Apr 2028 · Actively looking",
-  // Archive location rule: this site's markets are Gulf/Europe/US-remote, where the
-  // label is Abu Dhabi, UAE. Bangalore is the India-facing label (gens/main only).
-  location: "Abu Dhabi, UAE",
+  experience: "3+ years · Apr 2023 – present",
   email: "marvinprakash@gmail.com",
-  phone: "+971 553391151",
   github: "https://github.com/M4Marvin",
+  codeUrl: "https://git.m4marvin.com",
   linkedin: "https://www.linkedin.com/in/marvin-v-prakash/",
+  xUrl: "https://x.com/PrakashMarvin",
   website: "https://m4marvin.com",
-  resumeUrl: "https://files.m4marvin.com/resume/Marvin%20V%20Prakash%20-%20Resume.pdf",
-  resumeIndiaUrl: "https://resume.m4marvin.com/india",
+  resumeUrl: "https://resume.m4marvin.com",
+  paperUrl: "https://github.com/M4Marvin/Hydration_Free_Energies_Prediction",
+  paperDoi: "10.1021/acs.jpcb.4c07090",
   education: [
     {
       degree: "B.Tech + M.S. Dual Degree — Computer Science & Engineering + Computational Biology",
       school: "Jawaharlal Nehru University",
       year: "2018–2023",
+      gpa: "7.67/9.0",
     },
   ],
 }
 
+export const shippedSystems: ShippedSystem[] = [
+  {
+    slug: "omamic",
+    name: "omamic",
+    summary:
+      "Rust + Android wireless microphone and PC audio monitor over QUIC datagrams. End-to-end latency is 4.8 ms with Opus at 48 kHz / 10 ms, DeepFilterNet3 + RNNoise denoising, and a Blackman-Harris sinc ASRC via rubato with a PI clock-skew loop over PipeWire and WASAPI.",
+    url: "https://omamic.m4marvin.com",
+    highlights: [
+      "TLS 1.3 mTLS/TOFU pairing with a 6-digit commit-reveal SAS over 65,536 SHA-256 rounds.",
+      "Android Keystore AES-GCM and Windows DPAPI for key storage.",
+      "5 Rust crates, UniFFI 0.32.2, Oboe 1.11 C++, and Jetpack Compose.",
+    ],
+    tech: [
+      "Rust",
+      "QUIC",
+      "Opus",
+      "UniFFI",
+      "Kotlin",
+      "Jetpack Compose",
+      "Oboe",
+      "PipeWire",
+      "WASAPI",
+    ],
+    stats: [
+      { value: "4.8 ms", label: "End-to-end latency" },
+      { value: "510 + 142", label: "Rust + Android tests" },
+    ],
+  },
+  {
+    slug: "swapdock",
+    name: "swapdock",
+    summary:
+      "Privilege-separated Rust zero-downtime blue/green deployment engine. State lives in atomic TOML writes (temp -> fsync -> rename -> dir fsync) with a crash journal, and nginx config is derived, validated with nginx -t, reloaded, and rolled back on failure.",
+    url: "https://swapdock.m4marvin.com",
+    repo: "https://git.m4marvin.com/m4marvin/swapdock",
+    highlights: [
+      "Non-root API (token >= 16 chars, HttpOnly cookie, CSRF) talks to a root Unix-socket broker that accepts argv-only docker subcommands.",
+      "O_NOFOLLOW | O_CLOEXEC mutation locks and SQLite WAL/STRICT state.",
+      "MIT license; actively deploying m4marvin.com.",
+    ],
+    tech: ["Rust", "nginx", "Docker", "SQLite", "Unix sockets"],
+    stats: [
+      { value: "509", label: "Rust tests" },
+      { value: "0", label: "Downtime deploys" },
+    ],
+  },
+  {
+    slug: "forge-front",
+    name: "forge-front",
+    summary:
+      "Custom TanStack Start + Nitro on Bun + Caddy Git forge frontend over self-hosted Forgejo. Caddy splits Git smart-HTTP (*.git, info/refs, git-upload-pack, git-receive-pack), /api/actions/*, and OCI /v2/* directly to Forgejo.",
+    repo: "https://git.m4marvin.com",
+    highlights: [
+      "Public SSR uses a 45 s TTL inflight-dedup cache and satori/resvg OG cards.",
+      "/admin sits behind fail-closed Cloudflare Access JWKS JWT verification.",
+      "1,257 commits in a year.",
+    ],
+    tech: ["TanStack Start", "Nitro", "Bun", "Caddy", "Forgejo", "TypeScript", "Cloudflare Access"],
+    stats: [{ value: "1,257", label: "Commits / year" }],
+  },
+]
+
 export const projects: Project[] = [
-  // Current role, so it leads the Work list (reverse-chronological).
-  // The company link is context; the case study is the individual-contribution
-  // evidence. Client names stay private.
   {
     slug: "morphotech-data",
-    title: "Morphotech Data — Client Data to Agent Tools",
+    title: "Morphotech Data — Client Data & AI Pipelines",
     summary:
-      "At Morphotech Data I lead a small team delivering two B2B client engagements. Client data arrives messy and duplicated, and the stack around it can't support AI — so I rebuild the relational schema, dedupe, and migrate it, then ship MCP tools that let coding agents query, search, and write it.",
+      "Leads a small team delivering two B2B client engagements end to end. Rebuilds duplicated operational data into clean relational, vector, and search stores before wiring modified OpenCode servers, MCP tools, RAG workflows, and client web apps with OpenTelemetry.",
     role: "Senior Software Engineer",
     org: "Morphotech Data",
     period: "Apr 2026 – Present",
     location: "Remote",
     story: [],
-    contributions: [],
-    tech: ["TypeScript", "PostgreSQL", "MCP", "AI SDK", "AWS"],
-    stats: [
-      { value: "15", label: "MCP tools shipped" },
-      { value: "2", label: "Client engagements" },
+    contributions: [
+      {
+        label: "Law-firm filing review",
+        text: "Modified an OpenCode server with Code Mode and MCP servers, semantic Indian-law rule checking, visual defect checking with image correction, and RAG summaries over PostgreSQL/pgvector, Meilisearch, and MongoDB with Claude and GPT.",
+      },
+      {
+        label: "Mechanical-services review",
+        text: "Cut senior management review cycles from ~3 weeks to 2–4 days with LangChain, OpenTelemetry, Docker, AWS, TanStack Start, AI SDK, Bun, and Angular; also lowered IT ticket volumes and streamlined security ops.",
+      },
+      {
+        label: "Team",
+        text: "Leads a small team of mid-level and junior engineers delivering both engagements end to end, with OpenTelemetry observability across the shipped systems.",
+      },
     ],
-    link: "https://morphotechdata.com",
+    tech: [
+      "TypeScript",
+      "Python",
+      "PostgreSQL",
+      "pgvector",
+      "Meilisearch",
+      "MongoDB",
+      "Claude",
+      "GPT",
+      "OpenTelemetry",
+      "LangChain",
+      "Docker",
+      "AWS",
+      "TanStack Start",
+      "AI SDK",
+      "Bun",
+      "Angular",
+    ],
+    stats: [
+      { value: "1–2 days", label: "Defect check (from wks)" },
+      { value: "~40%", label: "Less case time" },
+      { value: "87%", label: "Faster review (~3w → 2–4d)" },
+    ],
     featured: true,
   },
   {
     slug: "sirius-trading-platform",
-    title: "Sirius — Algorithmic Trading Platform",
+    title: "Sirius — Algorithmic Trading Infrastructure",
     summary:
-      "Traders design the strategies; I built the execution engine, signal ingestor, and monitoring dashboard — solo. AWS/VPC, certificates, and Cloudflare filtering were built with one engineer. p99 signal-to-trade is 200 ms over 10,000 measurement points.",
+      "Second engineering hire at Sirius International Holding. Traders design the strategies; I built the core execution engine, signal ingestor, and live monitoring dashboard solo, and built the AWS VPC, certificates, and Cloudflare filtering with one coworker. 200 ms signal-to-trade across 50 Windows MT5 hosts on AWS, 5 brokers, 20–25 assets, 5,000+ average daily trades, and 106,185+ signals processed.",
     role: "Algorithmic Trading Infrastructure Engineer",
     org: "Sirius International Holding",
     period: "Apr 2025 – Feb 2026",
     location: "Abu Dhabi, UAE",
     story: [
       "The MetaTrader 5 Python API is clunky, old, and unreliable — no robust trading system can sit directly on it. I designed a custom mt5-client wrapper by hand: OOP design, full error handling, price and spread conditions. It became essential to the platform's reliability.",
-      "The ingestor is the only server exposed to the internet — it authenticates, validates, and routes every signal, and accepts traffic only from Cloudflare IPs.",
+      "The ingestor is the only host exposed to the internet — it authenticates, validates, and routes every signal, and accepts traffic only from Cloudflare IPs.",
       "The monitoring dashboard is still in daily use at the desk, with execution reports, signal-quality stats, strategy performance, and inter-strategy correlation.",
     ],
     contributions: [
       {
         label: "Trade execution engine",
-        text: "Built the core execution engine with a custom mt5-client wrapper around the MetaTrader 5 Python API. It executes trader-designed strategies across 5 brokers and 20–25 assets, with dynamic position sizing, risk controls, circuit breakers, and multi-channel alerting.",
+        text: "Built the core execution engine with a custom mt5-client wrapper around the MetaTrader 5 Python API. It executes trader-designed strategies across 5 brokers and 20–25 assets (metals, crypto, energy, forex), with dynamic position sizing, risk controls, circuit breakers, and multi-channel alerting.",
       },
       {
         label: "Signal ingestion pipeline",
-        text: "Built the custom message-queue-style ingestor solo: authenticates, validates, and routes TradingView and proprietary signals through a REST API, with correlation-ID tracing, dual logging to each system and Postgres, and layer-level risk controls and alerting.",
+        text: "Built the custom message-queue-style ingestor solo: authenticates, validates, and routes TradingView and proprietary signals through a REST API, with idempotent routing, rate limiting, caching, correlation-ID tracing, dual logging to each system and Postgres, and layer-level risk controls and alerting.",
       },
       {
         label: "Monitoring dashboard",
         text: "Built the React + TanStack Start dashboard solo for live account monitoring, execution reports, signal-quality statistics, strategy performance, and inter-strategy correlation.",
       },
       {
-        label: "Risk management",
-        text: "Implemented dynamic position sizing, circuit breakers, and multi-channel alerting across the engine and ingestor.",
+        label: "Infrastructure",
+        text: "Built the AWS VPC, certificates, and Cloudflare filtering with one coworker. 200 ms signal-to-trade across 50 Windows MT5 hosts, 5,000+ average daily trades, 106,185+ signals processed, 4 months zero downtime, holding periods of hours to 5 days Mon–Fri.",
       },
       {
         label: "Team",
-        text: "Onboarded 6 engineers over the tenure and set production engineering standards.",
+        text: "Onboarded 6 engineers over the tenure (3 trained personally) and set production engineering standards.",
       },
     ],
-    tech: ["Python", "FastAPI", "MetaTrader 5", "PostgreSQL"],
+    tech: [
+      "Python",
+      "FastAPI",
+      "MetaTrader 5",
+      "React",
+      "TanStack Start",
+      "TanStack Query",
+      "Tailwind",
+      "PostgreSQL",
+      "Polars",
+      "Parquet",
+      "AWS",
+      "Cloudflare",
+    ],
     stats: [
-      { value: "200ms", label: "p99 signal-to-trade" },
-      { value: "5,000+", label: "Trades / day" },
+      { value: "200 ms", label: "Signal-to-trade" },
+      { value: "5,000+", label: "Avg daily trades" },
       { value: "106,185+", label: "Signals processed" },
     ],
     reflection:
-      "Zero downtime over four months. 50 Windows MT5 hosts, 5 brokers, 20–25 instruments.",
+      "Zero downtime over four months. 50 Windows MT5 hosts on AWS, 5 brokers, 20–25 assets.",
     featured: true,
   },
   {
     slug: "acbr-drug-discovery",
-    title: "ACBR Drug Discovery Web Server",
+    title: "ACBR — Drug Discovery ML Serving Platform",
     summary:
-      "Designed and built the web platform that deploys and serves the lab's ML models for early-stage drug discovery — virtual screening, Tanimoto similarity, QED drug-likeness. It peaked at thousands of users.",
-    role: "Sole Engineer — ML & Web Platform",
-    org: "ACBR (Ambedkar Center for Biomedical Research), University of Delhi",
+      "Sole engineer for the ML serving and web platform at ACBR, University of Delhi. Deployed and served the lab's trained models for early-stage drug discovery against cancer and virus targets, alongside virtual screening, Tanimoto similarity, and RDKit QED drug-likeness.",
+    role: "Sole Engineer — ML & Web Platform (Fixed-Term Contract)",
+    org: "ACBR, University of Delhi",
     period: "Sep 2024 – Mar 2025",
     location: "New Delhi, India",
     story: [
       "Models were built by the lab; my role was optimization, MLOps for deploying and serving trained models, and the website.",
+      "Compiled the Next.js, React, and FastAPI stack directly for a legacy CentOS server with no Docker support.",
     ],
     contributions: [
       {
@@ -173,24 +281,25 @@ export const projects: Project[] = [
       },
       {
         label: "Backend",
-        text: "Built FastAPI services to deploy and serve the lab's trained models for bioactivity prediction and virtual screening.",
+        text: "Built FastAPI services to deploy and serve the lab's trained models for early-stage drug discovery against cancer and virus targets.",
       },
       {
         label: "Integration",
-        text: "Integrated Tanimoto similarity and RDKit QED drug-likeness analysis into the web platform.",
+        text: "Integrated virtual screening, Tanimoto similarity, and RDKit QED drug-likeness analysis into the web platform.",
       },
     ],
-    tech: ["Next.js", "FastAPI", "RDKit", "CentOS"],
-    // No count of targets: archive §5.4 says only "various cancer and virus
-    // targets". An unsourced "4" was removed 2026-10-03 rather than published.
-    link: "https://bic.acbr.du.ac.in/ankalan.html",
+    tech: ["Next.js", "React", "FastAPI", "RDKit", "CentOS"],
+    stats: [
+      { value: "Thousands", label: "Peak users (server logs)" },
+      { value: "No Docker", label: "Compiled for legacy CentOS" },
+    ],
     featured: true,
   },
   {
     slug: "mfinancialcharts",
-    title: "mFinancialCharts",
+    title: "mFinancialCharts — Browser Orderflow Engine",
     summary:
-      "Built solo for a five-person trading desk. The archive holds five years and ~400 coins — 4 TB of compressed Parquet — and Bitcoin alone averages 2M trades a day. The charting engine renders per-trade footprints at p99 60fps. The public demo is a 5-symbol subset.",
+      "Solo-built market-analysis platform used by ~5 internal traders. Daily automated ETL downloads every Binance spot (~1,100) and futures (~900) instrument plus Bybit trades from Binance's public S3 bucket with SHA checksum verification into a ~4 TB LZ4-compressed in-house Parquet data lake. The multi-canvas HTML5 Canvas engine renders per-trade footprint charts, imbalance zones, and indicators-on-indicators down to 1-second timeframes at p99 60 fps on Firefox and Chrome.",
     role: "Founding Engineer",
     org: "mFinancialCharts",
     period: "Aug 2023 – Sep 2024",
@@ -202,11 +311,11 @@ export const projects: Project[] = [
     contributions: [
       {
         label: "Backend",
-        text: "Downloaded every Binance instrument and Bybit trades daily from Binance's public S3 bucket with SHA checksum verification. Built all_trades and 5s_candles from Bitcoin's 2M average daily trades (30M peaks), covering ~1100 spot and ~900 futures instruments, with LZ4 compression and ~4TB of compressed Parquet data in a custom in-house data lake.",
+        text: "Daily automated ETL downloads every Binance spot (~1,100) and futures (~900) instrument plus Bybit trades from Binance's public S3 bucket with SHA checksum verification, into a ~4 TB LZ4-compressed in-house Parquet data lake read with Polars via Python. Bitcoin averages 2M trades/day (30M peaks; single file ~10M trades).",
       },
       {
         label: "API",
-        text: "FastAPI data delivery with bulk candle requests and smaller footprint-data chunks for responsive infinite loading; Polars via Python reads the Parquet data lake.",
+        text: "FastAPI data delivery with bulk candle requests and smaller footprint-data chunks for responsive infinite loading.",
       },
       {
         label: "Frontend",
@@ -218,14 +327,14 @@ export const projects: Project[] = [
       },
       {
         label: "Performance",
-        text: "Multi-canvas rendering, virtualization, and dynamic multi-pane/multi-axis layouts achieved p99 60fps on Firefox and Chrome with thousands of objects on screen.",
+        text: "Multi-canvas rendering, virtualization, and dynamic multi-pane/multi-axis layouts achieved p99 60 fps on Firefox and Chrome with thousands of objects on screen.",
       },
     ],
-    tech: ["React", "TypeScript", "HTML5 Canvas", "Polars"],
+    tech: ["React", "TypeScript", "HTML5 Canvas", "Polars", "FastAPI", "Parquet"],
     stats: [
-      { value: "p99 60fps", label: "Chart render" },
-      { value: "4TB", label: "Parquet · 5 yrs, ~400 coins" },
-      { value: "2M", label: "BTC trades / day" },
+      { value: "60 fps", label: "p99 Firefox & Chrome" },
+      { value: "~4 TB", label: "LZ4 Parquet (~2k pairs)" },
+      { value: "2M/day", label: "Avg BTC trades (30M peak)" },
     ],
     reflection:
       "Built the data pipeline and charting engine around the hardest case—Bitcoin's high-volume trade stream—so the same system could serve every supported instrument and timeframe.",

@@ -48,7 +48,23 @@
           "bg-[color-mix(in_oklch,var(--secondary),var(--foreground)_5%)]",
           "right-[-0.65rem]",
           "z-[5500]",
-          "z-[6000]"
+          "z-[6000]",
+          "text-[10px]",
+          "text-[12px]",
+          "text-[2.75rem]",
+          "text-[3.25rem]",
+          "tracking-[-0.03em]",
+          "tracking-[-0.035em]",
+          "tracking-[0.08em]",
+          "leading-[1.06]",
+          "leading-[1.12]",
+          "leading-[1.18]",
+          "max-w-[42rem]",
+          "max-w-[44rem]",
+          "max-w-[72rem]",
+          "min-w-[36rem]",
+          "transition-[border-color,color]",
+          "transition-[border-color,background-color,color]"
         ]
       }
     ]

@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router"
+import { createFileRoute, Link } from "@tanstack/react-router"
 import { Typeset } from "@/components/ui/typeset"
 
 export const Route = createFileRoute("/work/acbr")({
@@ -9,63 +9,60 @@ function AcbrPage() {
   return (
     <main id="main" tabIndex={-1} className="pb-8">
       <Typeset>
-        <h1>ACBR Drug Discovery Web Server</h1>
+        <p className="mb-4">
+          <Link to="/" className="text-link font-mono text-xs">
+            ← Home
+          </Link>
+        </p>
+
+        <h1>ACBR — Drug Discovery ML Serving Platform</h1>
 
         <p className="mt-2 !font-mono !text-xs !tracking-normal !text-muted-foreground">
-          Sole Engineer — ML &amp; Web Platform · ACBR, University of Delhi
-        </p>
-        <p className="!mt-1 !font-mono !text-xs !tracking-normal !text-muted-foreground">
+          Sole Engineer — ML &amp; Web Platform (Fixed-Term Contract) · ACBR, University of Delhi ·
           New Delhi, India · Sep 2024 – Mar 2025
         </p>
 
         <p>
-          The lab built the models. I deployed and served them, and I designed the website
-          researchers use to run them: virtual screening, Tanimoto similarity, QED drug-likeness,
-          bioactivity prediction against four cancer targets (BCR-ABL, HDAC6, PARP1, Telomerase). It
-          peaked at thousands of users.
+          ACBR (Ambedkar Center for Biomedical Research) at the University of Delhi is an
+          Institution of Eminence. The research lab trained the bioactivity models; I handled
+          optimization, MLOps deployment and serving, and designed the web platform researchers use
+          for bioactivity prediction against cancer and virus targets, virtual screening, Tanimoto
+          similarity, and RDKit QED drug-likeness. Traffic peaked at thousands of users in server
+          logs.
         </p>
 
         <figure className="my-8">
           <img
-            src="/acbr-ankalan.webp"
-            alt="ACBR Ankalan web server: prediction, virtual screening, Tanimoto similarity, and QED drug-likeness"
-            width={1600}
-            height={567}
-            loading="lazy"
-            decoding="async"
+            src="/acbr-architecture.svg"
+            alt="ACBR ML serving architecture: Apache and Next.js static frontend paired with a FastAPI inference service and RDKit cheminformatics compiled directly for legacy CentOS without Docker"
+            width={880}
+            height={340}
+            className="h-auto w-full border border-border bg-surface"
           />
           <figcaption>
-            ACBR Ankalan: prediction · screening · Tanimoto · QED — one FastAPI backend.
+            ACBR serving architecture: Apache and Next.js static frontend, FastAPI inference
+            service, and RDKit cheminformatics compiled for legacy CentOS without Docker.
           </figcaption>
         </figure>
 
         <h2>What I built</h2>
 
         <ul>
-          <li>Next.js + React + Tailwind site for the lab&apos;s web server.</li>
           <li>
-            FastAPI services to deploy and serve the lab&apos;s trained models for bioactivity
-            prediction and virtual screening.
+            Next.js + React + Tailwind + TanStack Query interface for the lab&apos;s web server.
           </li>
-          <li>Tanimoto similarity and RDKit QED drug-likeness wired into the same platform.</li>
           <li>
-            Packaged the full Next.js/React/FastAPI stack for a 2011-era CentOS host with no Docker
-            available, then shipped it as a static export behind Apache.
+            FastAPI model-serving backend to deploy and serve the lab&apos;s trained models for
+            bioactivity prediction and virtual screening.
+          </li>
+          <li>
+            RDKit QED drug-likeness and Tanimoto similarity integrated into the same platform.
+          </li>
+          <li>
+            Compiled and packaged the entire stack onto a legacy CentOS host with no Docker support,
+            then shipped it as a static export behind Apache.
           </li>
         </ul>
-
-        <p>
-          Live at{" "}
-          <a
-            href="https://bic.acbr.du.ac.in/ankalan.html"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            bic.acbr.du.ac.in/ankalan.html
-            <span aria-hidden="true"> ↗</span>
-          </a>
-          .
-        </p>
       </Typeset>
     </main>
   )

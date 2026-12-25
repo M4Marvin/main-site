@@ -2,62 +2,81 @@ import { Link } from "@tanstack/react-router"
 import { profile } from "@/lib/portfolio-data"
 import { Reveal } from "@/components/ui/reveal"
 
-const PAPER_URL = "https://pubs.acs.org/doi/10.1021/acs.jpcb.4c07090"
 const PHOTO_URL =
   "https://wsrv.nl/?url=files.m4marvin.com%2Fmedia%2Fmarvin_no_bg.png&w=192&h=192&fit=cover&output=png"
+
+const ROW_LABEL = "font-mono text-[10px] tracking-[0.08em] text-muted-foreground uppercase"
 
 export function About() {
   const education = profile.education[0]
 
   return (
-    <section id="about" className="border-t border-border py-12">
+    <section id="about" className="border-t border-border pt-10 pb-8 sm:pt-12 sm:pb-12">
       <Reveal>
         <h2 className="font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
-          About
+          03 / Background & Research
         </h2>
 
-        <div className="mt-6 flex flex-col gap-6 sm:flex-row sm:items-start sm:gap-8">
-          <img
-            src={PHOTO_URL}
-            alt={profile.name}
-            width={96}
-            height={96}
-            loading="lazy"
-            decoding="async"
-            className="size-24 shrink-0 rounded-full object-cover"
-          />
-          <p className="max-w-[36em] text-[0.98rem] leading-relaxed text-chart-2">
-            I'm a senior software engineer with 3+ years building production systems end to end:
-            trading infrastructure, market-data platforms, and the data layers AI agents need. At
-            Morphotech Data I lead a small team delivering two B2B client engagements — rebuilding
-            messy relational data and shipping 15 MCP tools over it. Before that I built the Sirius
-            execution engine, ingestor, and dashboard, and a solo charting engine over a Parquet
-            lake. I started in computational biology, co-authored a paper in J. Phys. Chem. B, and
-            I'm actively looking for senior/staff roles in trading infrastructure, data platforms,
-            or AI tooling.
-          </p>
-        </div>
+        <div className="mt-6 grid grid-cols-1 gap-8 md:grid-cols-12 md:items-start">
+          <div className="flex flex-col gap-5 sm:flex-row sm:items-start sm:gap-6 md:col-span-7">
+            <img
+              src={PHOTO_URL}
+              alt={profile.name}
+              width={192}
+              height={192}
+              decoding="async"
+              className="size-20 shrink-0 rounded-sm border border-border bg-surface object-cover sm:size-24"
+            />
+            <p className="max-w-[36em] text-[0.98rem] leading-relaxed text-chart-2">
+              Senior Software Engineer with 3+ years shipping production systems end to end across
+              low-latency audio, deployment tooling, trading infrastructure, market-data platforms,
+              and AI data pipelines. At Morphotech Data I lead a small team of mid-level and junior
+              engineers delivering client schema rebuilds and agent workflows. Before that I built
+              the execution engine, signal ingestor, and desk dashboard at Sirius International
+              Holding, served drug-discovery models at ACBR (University of Delhi), and built
+              mFinancialCharts solo.
+            </p>
+          </div>
 
-        <ul className="mt-8 max-w-[36em] space-y-3 font-mono text-[13px] leading-relaxed text-muted-foreground">
-          {education && (
-            <li>
-              {education.degree} · {education.school} · {education.year}
-            </li>
-          )}
-          <li>
-            Equal-contribution co-author in{" "}
-            <a href={PAPER_URL} target="_blank" rel="noopener noreferrer" className="text-link">
-              J. Phys. Chem. B
-            </a>{" "}
-            — hydration free energies via physics-based ML
-          </li>
-          <li>
-            I run a self-hosted cloud —{" "}
-            <Link to="/self-hosted-cloud" className="text-link">
-              the writeup
-            </Link>
-          </li>
-        </ul>
+          <div className="surface-card divide-y divide-border rounded-sm font-mono text-xs md:col-span-5">
+            {education && (
+              <div className="p-4">
+                <p className={ROW_LABEL}>EDUCATION</p>
+                <p className="mt-1.5 text-chart-2">{education.degree}</p>
+                <p className="mt-1 text-muted-foreground">
+                  {education.school} · {education.year} · GPA {education.gpa}
+                </p>
+              </div>
+            )}
+
+            <div className="p-4">
+              <p className={ROW_LABEL}>PUBLICATION</p>
+              <p className="mt-1.5 text-chart-2 leading-relaxed">
+                Equal-contribution co-author, J. Phys. Chem. B (ACS, Jan 2025) — Physics-Based
+                Machine Learning to Predict Hydration Free Energies (DOI: {profile.paperDoi}).
+              </p>
+              <a
+                href={profile.paperUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="text-link mt-2 inline-block"
+              >
+                Repository ↗
+              </a>
+            </div>
+
+            <div className="p-4">
+              <p className={ROW_LABEL}>PERSONAL CLOUD</p>
+              <p className="mt-1.5 text-chart-2 leading-relaxed">
+                Hetzner VPS + home compute box behind Cloudflare Tunnel and Tailscale, zero exposed
+                app ports.
+              </p>
+              <Link to="/self-hosted-cloud" className="text-link mt-2 inline-block">
+                Read architecture →
+              </Link>
+            </div>
+          </div>
+        </div>
       </Reveal>
     </section>
   )

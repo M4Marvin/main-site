@@ -4,7 +4,6 @@ import { SkipLink } from "@/components/sections/skip-link"
 import { SiteHeader } from "@/components/sections/site-header"
 import { Footer } from "@/components/sections/footer"
 import { PageMark } from "@/components/sections/page-mark"
-import { Reveal } from "@/components/ui/reveal"
 import { NotFoundPage } from "@/components/sections/not-found"
 import { canonicalUrl, fullTitle, getRouteMeta } from "@/lib/route-meta"
 import type { RouteMeta } from "@/lib/route-meta"
@@ -68,14 +67,12 @@ function RootComponent() {
   const home = useRouterState({ select: (s) => s.location.pathname === "/" })
 
   return (
-    <div className="relative isolate min-h-dvh">
+    <div className="relative isolate flex min-h-dvh flex-col">
       <SkipLink />
       <PageMark compact={!home} />
-      <div className="relative z-10 mx-auto flex min-h-dvh w-full max-w-[68rem] flex-col px-6 sm:px-8">
-        <Reveal>
-          <SiteHeader />
-        </Reveal>
-        <div className={home ? "flex-1" : "flex-1 max-w-2xl"}>
+      <SiteHeader />
+      <div className="relative z-10 mx-auto flex w-full max-w-[72rem] flex-1 flex-col px-5 sm:px-8">
+        <div className={home ? "w-full flex-1" : "w-full max-w-4xl flex-1 pt-8 sm:pt-10"}>
           <Outlet />
         </div>
         <Footer />

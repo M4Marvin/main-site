@@ -1,4 +1,4 @@
-import { createFileRoute } from "@tanstack/react-router"
+import { createFileRoute, Link } from "@tanstack/react-router"
 import { Image } from "@unpic/react"
 import { Typeset } from "@/components/ui/typeset"
 
@@ -21,14 +21,19 @@ function Diagram({
 }) {
   return (
     <figure className="my-8">
-      <div className="overflow-x-auto" tabIndex={0} role="region" aria-label={alt}>
+      <div
+        className="rounded-sm border border-border bg-background p-2 sm:p-4 overflow-x-auto"
+        tabIndex={0}
+        role="region"
+        aria-label={alt}
+      >
         <Image
           src={src}
           alt={alt}
           width={width}
           height={height}
           layout="constrained"
-          className="min-w-[44rem] border border-border grayscale sm:min-w-0"
+          className="min-w-[44rem] sm:min-w-0"
         />
       </div>
       <figcaption className="mt-2 text-center font-mono text-xs text-muted-foreground">
@@ -42,6 +47,12 @@ function FootprintChartsPage() {
   return (
     <main id="main" tabIndex={-1} className="pb-8">
       <Typeset>
+        <p className="mb-4">
+          <Link to="/" className="text-link font-mono text-xs">
+            ← Home
+          </Link>
+        </p>
+
         <h1>Building Footprint Charts on HTML5 Canvas</h1>
 
         <p className="mt-2 !font-mono !text-xs !tracking-normal !text-muted-foreground">
@@ -49,16 +60,18 @@ function FootprintChartsPage() {
         </p>
 
         <p>
-          Built solo for a five-person trading desk. Bitcoin alone averages 2M trades a day, so the
-          charting engine renders per-trade footprints at p99 60fps — with 4 TB of compressed
-          Parquet behind it. The production archive covers five years and ~400 coins; the public
-          instance at{" "}
+          Built solo for ~5 internal traders. The archive covers ~1,100 spot and ~900 futures
+          instruments on Binance (plus Bybit trades), built by a daily automated ETL from
+          Binance&apos;s public S3 bucket with SHA checksum verification into ~4 TB of
+          LZ4-compressed Parquet at level 4. Bitcoin averages 2M trades/day with 30M-trade peak days
+          and single downloaded files holding ~10M trades. The charting engine renders per-trade
+          footprints at p99 60 fps on Firefox and Chrome with thousands of objects on screen; the
+          frame-time budget is 16.7 ms. The public live demo instance is at{" "}
           <a href="https://charts.m4marvin.com" target="_blank" rel="noopener noreferrer">
             charts.m4marvin.com
             <span aria-hidden="true"> ↗</span>
-          </a>{" "}
-          is a five-symbol subset. The benchmark measures p99 frame rate on Firefox and Chrome with
-          thousands of objects on screen; the frame-time budget is 16.7 ms.
+          </a>
+          .
         </p>
 
         <figure className="my-8">
@@ -81,10 +94,10 @@ function FootprintChartsPage() {
         <p>
           Footprint charts show the buy/sell volume distribution at every price level inside each
           candle. They are the workhorse of order-flow trading &mdash; used to spot absorption,
-          exhaustion, and imbalance zones. TradingView did not support true per-trade footprint
-          charts at the time I built this, and there were no usable open-source references. So the
-          rendering pipeline, the order-flow algorithms, the data lake, and the API were all built
-          from scratch.
+          exhaustion, and imbalance zones. TradingView launched footprint charts in May 2024 and
+          Flowsurface merged desktop footprint support in June 2024; work on this system began in
+          August 2023. With no integrated browser footprint engine to start from, the data lake,
+          API, order-flow algorithms, and browser Canvas renderer were built end to end.
         </p>
 
         <h2>Architecture</h2>
@@ -135,11 +148,11 @@ function FootprintChartsPage() {
         <h2>The Data Platform</h2>
 
         <p>
-          The data lake is Apache Parquet with LZ4 compression, organized hierarchically:
-          <code>{` data/{exchange}/{market}/{symbol}/{YYYY}/{MM}/{DD}/ `}</code>
-          with one Parquet file per instrument-day for trades and one for 5-second OHLCV. Columnar
-          storage means we only read the columns the renderer actually needs; LZ4 keeps
-          decompression cheap on time-series data.
+          The data lake is Apache Parquet with LZ4 compression, organized hierarchically:{" "}
+          <code>{`data/{exchange}/{market}/{symbol}/{YYYY}/{MM}/{DD}/`}</code> with one Parquet file
+          per instrument-day for trades and one for 5-second OHLCV. Columnar storage means we only
+          read the columns the renderer actually needs; LZ4 keeps decompression cheap on time-series
+          data.
         </p>
 
         <p>
@@ -169,12 +182,11 @@ function FootprintChartsPage() {
 
         <p>
           The entire app ships as a single Docker container. A multi-stage build compiles the React
-          SPA with Vite on a Node image, then copies the built static files into a Python 3.14 image
-          alongside the FastAPI backend. Uvicorn serves both the API and the static files from port
-          8006. The Parquet data lake and logs are bind-mounted from the host, so the container is
-          stateless and rebuildable. On the same VPS as the other services, <code>cloudflared</code>{" "}
-          routes traffic to <code>127.0.0.1:8006</code> &mdash; the same pattern every other service
-          uses.
+          SPA with Vite, then copies the built static assets into a Python image alongside the
+          FastAPI backend. Uvicorn serves both the API and the static files from port 8006. The
+          Parquet data lake and logs are bind-mounted from the host, so the container is stateless
+          and rebuildable. On the same VPS as the other services, <code>cloudflared</code> routes
+          traffic to <code>127.0.0.1:8006</code> &mdash; the same pattern every other service uses.
         </p>
 
         <h2>The API</h2>
@@ -237,10 +249,12 @@ function FootprintChartsPage() {
         </p>
 
         <p>
-          The single most important performance trick: separate canvases for hover, chart, and axes.
-          A single canvas that re-renders on every mouse move will not hold 60fps with thousands of
-          data points. Splitting them means the hover layer can repaint at 60fps while the chart
-          layer only repaints on viewport or data changes.
+          The most important rendering decision is separate canvases for chart, axes, and hover.
+          Layered canvases are a proven technique: a single canvas that re-renders on every mouse
+          move cannot hold 60 fps with thousands of data points. The target was an integrated
+          browser footprint engine sustaining measured p99 60 fps across Firefox and Chrome with
+          thousands of objects on screen. Splitting the layers lets the hover layer repaint at 60
+          fps while the chart layer only repaints on viewport or data changes.
         </p>
 
         <p>
@@ -265,12 +279,12 @@ function FootprintChartsPage() {
         </p>
 
         <p>
-          <strong>Imbalance detection</strong> walks the per-level arrays and computes
-          <code> left[i] - right[i+1] </code>
-          and <code> right[i+1] - left[i] </code> against a threshold. The threshold is either a
-          fixed value (raw volume delta) or a percentage (relative to the smaller side). The result
-          is two boolean arrays &mdash; one for left-side imbalances, one for right-side imbalances
-          &mdash; that the rendering layer paints as colored zones.
+          <strong>Imbalance detection</strong> walks the per-level arrays and computes{" "}
+          <code>left[i] - right[i+1]</code> and <code>right[i+1] - left[i]</code> against a
+          threshold. The threshold is either a fixed value (raw volume delta) or a percentage
+          (relative to the smaller side). The result is two boolean arrays &mdash; one for left-side
+          imbalances, one for right-side imbalances &mdash; that the rendering layer paints as
+          colored zones.
         </p>
 
         <p>
@@ -295,16 +309,15 @@ function FootprintChartsPage() {
             volume space.
           </li>
           <li>
-            <code>handleGreedyMethod</code> uses a sliding window. It finds the
-            <em>smallest</em> window whose volume sum meets the target. The result is often a
-            tighter band than the standard method, and it is not anchored on the POC. This is the
-            one professional traders tend to prefer, because it shows where the action actually
-            concentrated.
+            <code>handleGreedyMethod</code> uses a sliding window. It finds the <em>smallest</em>{" "}
+            window whose volume sum meets the target. The result is often a tighter band than the
+            standard method, and it is not anchored on the POC. This is the one professional traders
+            tend to prefer, because it shows where the action actually concentrated.
           </li>
         </ul>
 
         <p>
-          <strong>Support/Resistance zones</strong> are derived from imbalance runs.
+          <strong>Support/Resistance zones</strong> are derived from imbalance runs.{" "}
           <code>calculateSRZones</code> scans the boolean imbalance arrays and groups consecutive{" "}
           <code>true</code> entries into zones, dropping any zone shorter than a configurable
           threshold. Strength zones come from left-side imbalances (aggressive buying), resistance
@@ -314,10 +327,10 @@ function FootprintChartsPage() {
         <p>
           <strong>Fill percentages and lopsided rendering</strong> drive the brick coloring.{" "}
           <code>calculateFillPercentages</code> normalizes each side by its own max, then paints
-          each brick with that fill ratio. When <code>lobsidedFormat</code>
-          is enabled, the smaller of the two sides at each level is zeroed out &mdash; so you only
-          see the dominant side, not both at half-strength. The visual effect is a cleaner read on
-          who is winning each level.
+          each brick with that fill ratio. When <code>lopsidedFormat</code> is enabled, the smaller
+          of the two sides at each level is zeroed out &mdash; so you only see the dominant side,
+          not both at half-strength. The visual effect is a cleaner read on who is winning each
+          level.
         </p>
 
         <p>
@@ -365,12 +378,12 @@ function FootprintChartsPage() {
         <h2>Configuration</h2>
 
         <p>
-          The <code>FootprintSettings</code> type in <code>drawFootprintCharts.ts</code>
-          is the entire surface area: 80+ flags covering display values (16 options per side:
-          volume, trades, percentages, quote volume), POC (3 types &times; 4 display modes &mdash;
-          color fill or highlight &times; with or without marker and extension), VAR (standard and
-          greedy, each with 3 quantity types), imbalance detection (FIXED or PERCENTAGE), imbalance
-          zones with a minimum-length threshold, lopsided format and scale, candle position
+          The <code>FootprintSettings</code> type in <code>drawFootprintCharts.ts</code> is the
+          entire surface area: 80+ flags covering display values (16 options per side: volume,
+          trades, percentages, quote volume), POC (3 types &times; 4 display modes &mdash; color
+          fill or highlight &times; with or without marker and extension), VAR (standard and greedy,
+          each with 3 quantity types), imbalance detection (FIXED or PERCENTAGE), imbalance zones
+          with a minimum-length threshold, lopsided format and scale, candle position
           (left/middle/right), and full color control. Everything is persisted to local storage
           through Zustand.
         </p>
@@ -415,8 +428,7 @@ function FootprintChartsPage() {
         <hr />
 
         <p>
-          The public instance is a five-symbol subset (Jan–Jun 2026). The production lake is the
-          five years and ~400 coins described above. Live charts are at{" "}
+          The public live demo instance is at{" "}
           <a href="https://charts.m4marvin.com" target="_blank" rel="noopener noreferrer">
             charts.m4marvin.com
             <span aria-hidden="true"> ↗</span>

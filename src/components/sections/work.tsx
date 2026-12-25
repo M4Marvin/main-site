@@ -5,90 +5,46 @@ import type { Project, Stat } from "@/lib/portfolio-data"
 import { Reveal } from "@/components/ui/reveal"
 import { RebuildFlow } from "@/components/sections/signal-flow"
 
-function getThumbnail(project: Project) {
-  if (project.slug === "mfinancialcharts") {
-    return "https://files.m4marvin.com/media/charts_app/1.png"
-  }
-  if (project.slug === "acbr-drug-discovery") {
-    return "/acbr-ankalan.webp"
-  }
-  return null
-}
+type Action = { label: string; to: string }
 
-type Action = { label: string; to?: string; href?: string }
-
-function cardAction(project: Project): Action | null {
-  if (project.slug === "morphotech-data") {
-    return { label: "Case study", to: "/work/morphotech" }
-  }
-  if (project.slug === "sirius-trading-platform") {
-    return { label: "Case study", to: "/work/sirius" }
-  }
-  if (project.slug === "acbr-drug-discovery") {
-    return { label: "Case study", to: "/work/acbr" }
-  }
-  if (project.slug === "mfinancialcharts") {
-    return { label: "Live demo", href: project.link }
-  }
-  return null
-}
-
-function titleTarget(project: Project): { to?: string } {
-  if (project.slug === "morphotech-data") return { to: "/work/morphotech" }
-  if (project.slug === "sirius-trading-platform") return { to: "/work/sirius" }
-  if (project.slug === "acbr-drug-discovery") return { to: "/work/acbr" }
-  if (project.slug === "mfinancialcharts") return { to: "/work/charts" }
-  return {}
+function caseStudyTarget(project: Project): string {
+  if (project.slug === "morphotech-data") return "/work/morphotech"
+  if (project.slug === "sirius-trading-platform") return "/work/sirius"
+  if (project.slug === "acbr-drug-discovery") return "/work/acbr"
+  return "/work/charts"
 }
 
 function Title({ project }: { project: Project }) {
-  const target = titleTarget(project)
+  const to = caseStudyTarget(project)
   const className =
     "text-[1.15rem] font-medium tracking-[-0.02em] text-foreground underline decoration-chart-4 underline-offset-[0.18em] transition-[text-decoration-color] duration-200 ease-out hover:decoration-current sm:text-xl"
 
-  if (target.to) {
-    return (
-      <Link to={target.to} className={className}>
-        {project.title}
-      </Link>
-    )
-  }
   return (
-    <span className="text-[1.15rem] font-medium tracking-[-0.02em] text-foreground sm:text-xl">
+    <Link to={to} className={className}>
       {project.title}
-    </span>
+    </Link>
   )
 }
 
 function ActionLink({ action }: { action: Action }) {
-  if (action.to) {
-    return (
-      <Link to={action.to} className="text-link font-mono text-[13px]">
-        {action.label} <span className="action-hint">→</span>
-      </Link>
-    )
-  }
   return (
-    <a
-      href={action.href}
-      target="_blank"
-      rel="noopener noreferrer"
-      className="text-link font-mono text-[13px]"
-    >
-      {action.label} <span className="ext-hint">↗</span>
-    </a>
+    <Link to={action.to} className="text-link font-mono text-[13px]">
+      {action.label} <span className="action-hint">→</span>
+    </Link>
   )
 }
 
 function Stats({ stats }: { stats: Stat[] }) {
   return (
     <dl
-      className={`mt-6 grid grid-cols-1 gap-4 ${stats.length === 2 ? "sm:grid-cols-2" : "sm:grid-cols-3"}`}
+      className={`mt-5 grid gap-4 border-t border-border/80 pt-4 ${
+        stats.length === 2 ? "grid-cols-2" : "grid-cols-2 sm:grid-cols-3"
+      }`}
     >
       {stats.map((stat) => (
         <div key={stat.label} className="flex flex-col-reverse">
-          <dt className="mt-1.5 font-mono text-xs text-muted-foreground">{stat.label}</dt>
-          <dd className="font-mono text-[1.65rem] leading-none tabular-nums tracking-tight text-foreground sm:text-[2rem]">
+          <dt className="mt-1 text-[11px] text-muted-foreground">{stat.label}</dt>
+          <dd className="font-mono text-base sm:text-lg leading-tight tabular-nums tracking-tight text-foreground whitespace-nowrap">
             {stat.value}
           </dd>
         </div>
@@ -106,94 +62,113 @@ function Caption({ children }: { children: ReactNode }) {
 function ProjectFigure({ project }: { project: Project }) {
   if (project.slug === "morphotech-data") {
     return (
-      <figure className="mt-6">
-        <RebuildFlow />
-        <Caption>From messy client data to agent-ready tools.</Caption>
+      <figure className="md:col-span-7">
+        <div className="surface-card rounded-sm p-4 sm:p-5">
+          <RebuildFlow compact />
+        </div>
+        <Caption>
+          Two-stage schema rebuild and agent delivery across two NDA client engagements.
+        </Caption>
       </figure>
     )
   }
 
   if (project.slug === "sirius-trading-platform") {
-    // The source video is 1080x1920 (a phone-shaped walkthrough); using it in a
-    // wide card would either letterbox or jump to a two-screen-tall block. The
-    // card shows the pipeline still; the case study keeps the full video.
     return (
-      <figure className="mt-6">
+      <figure className="md:col-span-7">
         <img
           src="/sirius-card.webp"
-          alt="Sirius pipeline: TradingView webhooks and proprietary signals, through Cloudflare and the ingestor, to 50 execution systems and the monitoring dashboard"
+          alt="Sirius pipeline: signals, ingestor, Windows MT5 hosts, and the desk dashboard"
           width={1080}
           height={608}
-          loading="lazy"
           decoding="async"
-          className="h-auto w-full border border-border"
+          className="h-auto w-full border border-border bg-surface"
         />
-        <Caption>Signals → ingestor → 50 execution systems → dashboard.</Caption>
+        <Caption>
+          Signals → ingestor (auth · validate · route) → 50 Windows MT5 hosts → desk dashboard.
+        </Caption>
       </figure>
     )
   }
 
-  const thumbnail = getThumbnail(project)
-  if (!thumbnail) return null
-  const isAcbr = project.slug === "acbr-drug-discovery"
-  const width = 1600
-  const height = isAcbr ? 567 : 950
-  const imgClass = "h-auto w-full border border-border"
+  if (project.slug === "acbr-drug-discovery") {
+    return (
+      <figure className="md:col-span-7">
+        <img
+          src="/acbr-architecture.svg"
+          alt="ACBR drug discovery architecture: Next.js, React, FastAPI, and RDKit"
+          width={880}
+          height={340}
+          decoding="async"
+          className="h-auto w-full border border-border bg-surface"
+        />
+        <Caption>
+          Next.js, React, FastAPI, and RDKit compiled for legacy CentOS without Docker.
+        </Caption>
+      </figure>
+    )
+  }
 
-  return (
-    <figure className="mt-6">
-      <img
-        src={thumbnail}
-        alt={
-          isAcbr
-            ? "ACBR Ankalan: prediction, virtual screening, Tanimoto similarity, and QED drug-likeness"
-            : "Per-trade footprint chart with imbalance zones and indicators"
-        }
-        width={width}
-        height={height}
-        loading="lazy"
-        decoding="async"
-        className={imgClass}
-      />
-      <Caption>
-        {isAcbr
-          ? "ACBR Ankalan: prediction, screening, Tanimoto, QED."
-          : "Per-trade footprints, imbalance zones, indicators-on-indicators."}
-      </Caption>
-    </figure>
-  )
+  if (project.slug === "mfinancialcharts") {
+    return (
+      <figure className="md:col-span-7">
+        <img
+          src="https://files.m4marvin.com/media/charts_app/1.png"
+          alt="Per-trade footprint chart with imbalance zones, Bollinger Bands, and ROC pane"
+          width={1600}
+          height={950}
+          decoding="async"
+          className="h-auto w-full border border-border bg-surface"
+        />
+        <Caption>
+          Per-trade footprint chart with imbalance zones, Bollinger Bands, and ROC pane.
+        </Caption>
+      </figure>
+    )
+  }
+
+  return null
 }
 
 function ProjectArticle({ project }: { project: Project }) {
-  const action = cardAction(project)
-
   return (
-    <article className="py-10">
-      <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-        <h3>
+    <article className="grid grid-cols-1 gap-7 py-10 sm:py-12 md:grid-cols-12 md:items-start md:gap-10">
+      <div className="md:col-span-5">
+        <p className="font-mono text-xs tabular-nums text-muted-foreground">
+          {project.period} · {project.location}
+        </p>
+        <h3 className="mt-2">
           <Title project={project} />
         </h3>
-        <p className="font-mono text-xs text-muted-foreground">{project.period}</p>
+        <p className="mt-1 font-mono text-xs text-muted-foreground">
+          {project.role}
+          <span aria-hidden="true"> · </span>
+          {project.org}
+        </p>
+        <p className="mt-4 text-[0.95rem] leading-relaxed text-chart-2">{project.summary}</p>
+
+        {project.stats && project.stats.length > 0 && <Stats stats={project.stats} />}
+
+        <p className="mt-4 font-mono text-[11px] text-muted-foreground">
+          {project.tech.join(" · ")}
+        </p>
+
+        <div className="mt-4 flex flex-wrap items-center gap-5 font-mono text-[13px]">
+          <ActionLink action={{ label: "Case study", to: caseStudyTarget(project) }} />
+          {project.slug === "mfinancialcharts" && (
+            <a
+              href="https://charts.m4marvin.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-link font-mono text-[13px]"
+            >
+              Live demo <span className="ext-hint">↗</span>
+            </a>
+          )}
+        </div>
       </div>
-
-      <p className="mt-1 font-mono text-xs text-muted-foreground">
-        {project.role}
-        <span aria-hidden="true"> · </span>
-        {project.org}
-      </p>
-
-      <p className="mt-4 max-w-[36em] text-[0.98rem] leading-relaxed text-chart-2">
-        {project.summary}
-      </p>
-
-      {project.stats && project.stats.length > 0 && <Stats stats={project.stats} />}
 
       <ProjectFigure project={project} />
-
-      <div className="mt-4 flex flex-wrap items-baseline justify-between gap-x-4 gap-y-2">
-        <p className="font-mono text-xs text-muted-foreground">{project.tech.join(" · ")}</p>
-        {action && <ActionLink action={action} />}
-      </div>
     </article>
   )
 }
@@ -202,13 +177,17 @@ export function Work() {
   const items = projects.filter((p) => p.featured)
 
   return (
-    <section id="work" className="pt-2 pb-4">
+    <section id="work" className="border-t border-border pt-10 pb-8 sm:pt-12 sm:pb-12">
       <Reveal>
         <h2 className="font-mono text-[11px] tracking-[0.14em] text-muted-foreground uppercase">
-          Work
+          02 / Production Engineering
         </h2>
+        <p className="mt-2 max-w-[36em] text-[0.95rem] leading-relaxed text-chart-2">
+          Delivered client AI pipelines, algorithmic trading infrastructure, ML serving, and
+          market-data systems.
+        </p>
       </Reveal>
-      <div className="mt-4 divide-y divide-border">
+      <div className="mt-6 divide-y divide-border">
         {items.map((project, i) => (
           <Reveal key={project.slug} delay={i * 40}>
             <ProjectArticle project={project} />

@@ -1,34 +1,55 @@
-type FlowStep = { title: string; note: string | null }
+type FlowStep = { index: string; title: string; note: string }
 
 const REBUILD_STEPS: FlowStep[] = [
-  { title: "Client data", note: "messy · duplicated" },
-  { title: "Rebuild & migrate", note: "schema · dedupe" },
-  { title: "MCP servers", note: "query · search · write" },
-  { title: "AI agents", note: null },
+  { index: "01", title: "Raw Client Data", note: "duplicated, unstructured" },
+  { index: "02", title: "Schema & Migration", note: "PostgreSQL, dedupe" },
+  { index: "03", title: "Vector & Search", note: "pgvector, Meilisearch, MongoDB" },
+  { index: "04", title: "Agent Workflows", note: "OpenCode, MCP, RAG, OTel" },
 ]
+
+function CompactFlow({ steps }: { steps: FlowStep[] }) {
+  return (
+    <ol className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+      {steps.map((step, i) => (
+        <li
+          key={step.index}
+          className="rounded-sm border border-border-strong/80 bg-background px-3.5 py-3"
+        >
+          <p className="font-mono text-[10px] tabular-nums text-muted-foreground">
+            {step.index}
+            {i < steps.length - 1 && <span className="ml-1 text-foreground">→</span>}
+          </p>
+          <p className="mt-1 text-sm font-medium tracking-[-0.015em] text-foreground whitespace-nowrap">
+            {step.title}
+          </p>
+          <p className="mt-1 font-mono text-[11px] text-chart-2">{step.note}</p>
+        </li>
+      ))}
+    </ol>
+  )
+}
 
 function Flow({ steps }: { steps: FlowStep[] }) {
   return (
     <ol className="grid grid-cols-1 gap-2 sm:grid-cols-4 sm:gap-3">
       {steps.map((step, i) => (
-        <li key={step.title} className="relative">
-          <div className="flex h-full flex-col justify-center border border-border px-4 py-5 text-center">
-            <p className="text-[0.95rem] font-medium tracking-[-0.015em] text-foreground">
+        <li key={step.index} className="relative">
+          <div className="flex h-full flex-col justify-center rounded-sm border border-border-strong/80 bg-background px-3.5 py-4">
+            <p className="font-mono text-[10px] tabular-nums text-muted-foreground">{step.index}</p>
+            <p className="mt-1 text-sm font-medium tracking-[-0.015em] text-foreground">
               {step.title}
             </p>
-            {step.note && (
-              <p className="mt-1 font-mono text-[11px] text-muted-foreground sm:whitespace-nowrap">
-                {step.note}
-              </p>
-            )}
+            <p className="mt-1 font-mono text-[11px] text-chart-2">{step.note}</p>
           </div>
           {i < steps.length - 1 && (
             <span
               aria-hidden="true"
-              className="flex justify-center py-0.5 font-mono text-xs text-muted-foreground sm:absolute sm:top-1/2 sm:right-[-0.65rem] sm:z-10 sm:translate-x-0 sm:-translate-y-1/2 sm:py-0"
+              className="pipeline-arrow flex justify-center py-0.5 sm:absolute sm:top-1/2 sm:right-0 sm:z-10 sm:translate-x-1/2 sm:-translate-y-1/2 sm:py-0"
             >
-              <span className="sm:hidden">↓</span>
-              <span className="hidden sm:inline">→</span>
+              <span className="flex size-6 items-center justify-center rounded-full border border-border-strong bg-surface-elevated font-mono text-xs font-medium text-foreground">
+                <span className="sm:hidden">↓</span>
+                <span className="hidden sm:inline">→</span>
+              </span>
             </span>
           )}
         </li>
@@ -37,7 +58,29 @@ function Flow({ steps }: { steps: FlowStep[] }) {
   )
 }
 
-/** The Morphotech card's four-step rebuild diagram, on the home page Work list. */
-export function RebuildFlow() {
-  return <Flow steps={REBUILD_STEPS} />
+/** The Morphotech four-stage rebuild diagram, on the home page Work list. */
+export function RebuildFlow({ compact = false }: { compact?: boolean }) {
+  return (
+    <div>
+      {compact ? <CompactFlow steps={REBUILD_STEPS} /> : <Flow steps={REBUILD_STEPS} />}
+      <div className="mt-3 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+        <div className="rounded-sm border border-border bg-background px-3.5 py-2.5">
+          <p className="font-mono text-[10px] tracking-[0.08em] text-muted-foreground uppercase">
+            LEGAL DEFECT PIPELINE
+          </p>
+          <p className="mt-1 font-mono text-xs tabular-nums text-foreground">
+            days–weeks → 1–2 days · ~40% less case time
+          </p>
+        </div>
+        <div className="rounded-sm border border-border bg-background px-3.5 py-2.5">
+          <p className="font-mono text-[10px] tracking-[0.08em] text-muted-foreground uppercase">
+            MECHANICAL REVIEW PIPELINE
+          </p>
+          <p className="mt-1 font-mono text-xs tabular-nums text-foreground">
+            ~3 weeks → 2–4 days · up to 87% faster
+          </p>
+        </div>
+      </div>
+    </div>
+  )
 }

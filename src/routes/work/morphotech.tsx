@@ -10,83 +10,81 @@ function MorphotechPage() {
   return (
     <main id="main" tabIndex={-1} className="pb-8">
       <Typeset>
-        <h1>Morphotech Data — Client Data to Agent Tools</h1>
+        <p className="mb-4">
+          <Link to="/" className="text-link font-mono text-xs">
+            ← Home
+          </Link>
+        </p>
+
+        <h1>Morphotech Data — Client Data &amp; AI Pipelines</h1>
 
         <p className="mt-2 !font-mono !text-xs !tracking-normal !text-muted-foreground">
-          Senior Software Engineer · Morphotech Data
-        </p>
-        <p className="!mt-1 !font-mono !text-xs !tracking-normal !text-muted-foreground">
-          Remote · Apr 2026 – Present
+          Senior Software Engineer · Morphotech Data · Remote · Apr 2026 – Present
         </p>
 
         <p>
-          Morphotech Data builds B2B data infrastructure for go-to-market teams. I lead a small team
-          delivering two client engagements, and I designed and built the company site. Client names
-          are not public; this page describes the shape of the work.
+          Embedded and dedicated per client, leading a small team of mid-level and junior engineers
+          across two delivered B2B engagements. Every engagement starts by rebuilding messy,
+          duplicated operational data before wiring AI agents, retrieval pipelines, and client web
+          applications. Client names remain confidential under NDA; this writeup covers the verified
+          engineering shape and outcomes.
         </p>
 
         <figure className="my-8 not-prose">
-          <RebuildFlow />
+          <div className="surface-card rounded-sm p-4 sm:p-5">
+            <RebuildFlow />
+          </div>
           <figcaption className="mt-2 font-mono text-xs text-muted-foreground">
-            From messy client data to agent-ready tools.
+            From duplicated operational records to clean schemas, retrieval stores, and agent-ready
+            client applications.
           </figcaption>
         </figure>
 
-        <h2>The problem</h2>
+        <h2>Stage 1: Data Rebuild Before AI</h2>
 
         <p>
-          Client data arrives messy and duplicated: the same company under several spellings,
-          contacts with no stable key, and a relational schema built for a workflow that no longer
-          exists. The stack around it cannot support AI agents — not because the models are weak,
-          but because the data has no reliable query surface. An agent that reads duplicates and
-          contradictory rows produces confident nonsense.
+          Duplicate entities and broken relational schemas derail agent workflows. An agent that
+          reads the same company under two spellings, orphaned contacts, or rows that no longer
+          match the business produces confident nonsense. Before any model or retrieval layer goes
+          in, I rebuild the relational schema, deduplicate records with stable keys, migrate history
+          intact, and index the cleaned data into PostgreSQL/pgvector, Meilisearch, and MongoDB.
         </p>
 
-        <h2>What I did</h2>
-
-        <ul>
-          <li>
-            Rebuilt the relational schema around the client&apos;s actual entities and
-            relationships, then added the dedupe constraints the old schema was missing.
-          </li>
-          <li>
-            Ran the migration: moved the cleaned records into the new schema without losing the
-            history the client still needed.
-          </li>
-          <li>
-            Shipped <strong>15 MCP tools</strong> over the cleaned data — query, search, and write —
-            so off-the-shelf coding agents can use it.
-          </li>
-          <li>
-            Integrated the tools into the client web app with the AI SDK, and added observability so
-            the client can see what the agents ask and what they change.
-          </li>
-          <li>Deployed to client infrastructure or AWS, depending on the engagement.</li>
-          <li>
-            Led a small team across two engagements: scoping, delivery, and the client communication
-            that keeps a data migration from becoming a surprise.
-          </li>
-        </ul>
-
-        <h2>The company site</h2>
+        <h2>Engagement 1 — Court-Filing Defect &amp; Case-Notes Pipeline (Indian Law Firm)</h2>
 
         <p>
-          I also designed and built{" "}
-          <a href="https://morphotechdata.com" target="_blank" rel="noopener noreferrer">
-            morphotechdata.com
-            <span aria-hidden="true"> ↗</span>
-          </a>{" "}
-          — the public surface for the same data business. It is the part of this work you can open
-          without an NDA.
+          Accelerated court-filing defect detection from <strong>days–weeks to 1–2 days</strong> and
+          saved <strong>~40% case time</strong> via automated neutral and bias-aware case summaries.
+          Built event-driven Drive file detection on a <strong>modified OpenCode server</strong> (
+          <code>Code Mode</code>, <code>MCP servers</code>) that triggers automatic ingestion and
+          summary generation, combining semantic Indian-law rule checking, visual defect checking
+          with automated image correction, and RAG over <strong>PostgreSQL / pgvector</strong>,{" "}
+          <strong>Meilisearch</strong>, and <strong>MongoDB</strong> with <strong>Claude</strong>{" "}
+          and <strong>GPT</strong>.
         </p>
 
-        <h2>What I owned</h2>
+        <h2>
+          Engagement 2 — Management Review &amp; AI Asset Platform (Mechanical-Services Client)
+        </h2>
 
         <p>
-          End-to-end delivery for both engagements: the data model, the migration, the MCP tool
-          surface, the agent integration, and the client-facing communication. The team was small;
-          the point was to leave the client with a schema and a tool surface their own engineers
-          could extend.
+          Accelerated senior management review cycles from{" "}
+          <strong>~3 weeks to 2–4 days (up to 87% faster)</strong>, significantly reduced IT ticket
+          volumes, streamlined security operations, and delivered projected{" "}
+          <strong>up to 80%</strong> improvement in AI asset management and efficiency. Built
+          distributed AI, RAG, and MLOps workflows across <strong>PostgreSQL / pgvector</strong>,{" "}
+          <strong>Meilisearch</strong>, <strong>MongoDB</strong>, <strong>LangChain</strong>, and{" "}
+          <strong>OpenTelemetry</strong> on <strong>Docker</strong> and <strong>AWS</strong>, plus
+          client-facing AI web applications and a distributed AI asset platform shipped with{" "}
+          <strong>TanStack Start</strong>, <strong>AI SDK</strong>, <strong>Bun</strong>,{" "}
+          <strong>Angular</strong>, and <strong>MCP servers</strong>.
+        </p>
+
+        <h2>Ownership</h2>
+
+        <p>
+          End-to-end design, development, deployment (client infrastructure or AWS), OpenTelemetry
+          observability, and team delivery across both engagements.
         </p>
 
         <p>

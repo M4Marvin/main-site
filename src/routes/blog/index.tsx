@@ -23,7 +23,7 @@ function BlogIndex() {
           Writing
         </h1>
         <p className="mt-3 text-[0.98rem] leading-relaxed text-muted-foreground">
-          Engineering notes — recovery, hardware, and the systems on this site.
+          Engineering notes on Linux recovery, hardware bring-up, and the systems on this site.
         </p>
       </header>
 
